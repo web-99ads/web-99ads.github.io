@@ -1,0 +1,197 @@
+/* core/base.css — base dos decks. Fonte oficial de tokens, blocos, animações e navegação. */
+@font-face{font-family:'DiDi Sans Pro';font-weight:400;src:url(../brand/fonts/DiDiSans-Pro-Regular.otf) format('opentype');font-display:block}
+@font-face{font-family:'DiDi Sans Pro';font-weight:500;src:url(../brand/fonts/DiDiSans-Pro-Medium.otf) format('opentype');font-display:block}
+@font-face{font-family:'DiDi Sans Pro';font-weight:700;src:url(../brand/fonts/DiDiSans-Pro-Bold.otf) format('opentype');font-display:block}
+@font-face{font-family:'Handlee';font-weight:400;src:url(../brand/fonts/Handlee-Regular.woff2) format('woff2');font-display:block}
+@font-face{font-family:'DiDi Sans Pro';font-weight:800;src:url(../brand/fonts/DiDiSans-Pro-ExtraBold.otf) format('opentype');font-display:block}
+
+/* Tokens com os nomes do shadcn (os mesmos do Figma). Mude aqui, não nos blocos. */
+:root{
+  --background:#f1f1f1;
+  --foreground:#212121;
+  --primary:#ffdd00;
+  --primary-deep:#ffc800;
+  --neutral-700:#404040;
+  --neutral-800:#262626;
+  --gray-200:#e5e7eb;
+  --sidebar-background:var(--background);
+  --sidebar-foreground:var(--foreground);
+  --sidebar-primary:var(--primary);
+  --font-sans:'DiDi Sans Pro','Inter',sans-serif;
+  /* Graphik não está embutida: Inter é o substituto mais próximo */
+  --font-graphik:'Graphik','Inter',sans-serif;
+  --text-xl:20px;--text-2xl:24px;--text-3xl:30px;--text-6xl:60px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--background);overflow:hidden}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+p,ul,li{margin:0;padding:0}
+ul{list-style:none}
+img,svg{display:block}
+
+/* ---------- palco 1920x1080 escalado para a janela ---------- */
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--background)}
+.slide{position:absolute;inset:0;background:var(--background);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.a{position:absolute}
+.fill{position:absolute;inset:0;max-width:none;width:100%;height:100%}
+
+/* ---------- blocos reaproveitados ---------- */
+.vtb{position:absolute;left:156px;top:100px;width:406px;display:flex;flex-direction:column;gap:24px;color:var(--neutral-700)}
+.vtb .top{display:flex;flex-direction:column;gap:8px;width:100%}
+.vtb .eyebrow{font:700 30px/1 'Inter',sans-serif;letter-spacing:-.6px}
+.vtb .stack{display:flex;flex-direction:column;gap:24px;width:100%}
+.vtb .h{font:500 60px/1 var(--font-sans);letter-spacing:-1.5px}
+.vtb .sub{font:400 36px/40px var(--font-sans);letter-spacing:-.9px}
+.vtb .p{font:400 24px/32px var(--font-sans);letter-spacing:-.6px}
+.vtb .p b{font-weight:700}
+
+.card{position:absolute;top:224px;width:310px;display:flex;align-items:center;gap:16px;padding:8px 16px;border-radius:6px;overflow:hidden}
+.card img{width:32px;height:32px;flex:none}
+.card .t{flex:1;min-width:1px;display:flex;flex-direction:column}
+.card .t b{font:700 16px/1 var(--font-sans);color:var(--neutral-800)}
+.card .t span{padding-top:2px;font:400 14px/1.2 var(--font-sans);color:var(--neutral-800)}
+
+.tot{position:absolute;top:100px;height:107.95px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7.39px;
+  padding:14.781px 22.171px;border-radius:11.085px;background:var(--gray-200);color:#000;line-height:1}
+.tot.y{background:var(--primary)}
+.tot .k{width:100%;font:600 16px/1 'Inter',sans-serif;text-transform:uppercase}
+.tot .v{width:100%;font:700 55.427px/1 'Inter',sans-serif;letter-spacing:-3.3256px}
+
+.logo99ads{position:absolute;left:1764px;top:1010px;width:73.039px;height:19px}
+
+/* cartões brancos (Objetivo / Desafio / Solução Proposta) */
+.cards{display:flex;flex-direction:column;gap:24px;width:100%}
+.ucard{background:#fff;border:1px solid #e2e8f0;border-radius:8px;width:100%}
+.ucard .hd{display:flex;align-items:center;gap:6px;padding:16px 24px}
+.ucard .hd img{width:32px;height:32px;flex:none}
+.ucard .hd b{font:700 24px/1 var(--font-sans);letter-spacing:-.6px;color:#020617;white-space:nowrap}
+.ucard .hd b small{font:500 16px/1 var(--font-sans);letter-spacing:-.6px}
+.ucard p{padding:0 24px 24px;font:400 18px/24px var(--font-sans);letter-spacing:-.6px;color:var(--neutral-700)}
+.ucard.l32 p{line-height:32px}
+
+.fmtbox{position:absolute;left:156px;width:411px;display:flex;gap:12px;padding:16px;border:1px solid #808080;border-radius:8px;color:var(--foreground);background:var(--background);z-index:5}
+.fmtbox img{width:32px;height:32px;flex:none}
+.fmtbox .t{flex:1;min-width:1px;display:flex;flex-direction:column;gap:8px}
+.fmtbox .t b{font:700 20px/1 var(--font-sans)}
+.fmtbox ul{font:400 20px/1.2 var(--font-sans);letter-spacing:-.6px;list-style:none;padding-left:30px}
+.fmtbox li{position:relative}
+.fmtbox li::before{content:'';position:absolute;left:-15px;top:50%;width:3.5px;height:3.5px;margin-top:-1.5px;border-radius:50%;background:currentColor} /* bolinha pequena e centralizada, como no Figma */
+
+.vant{position:absolute;width:378px;display:flex;flex-direction:column;gap:32px;color:var(--foreground)}
+.vant>b{font:700 28px/1 var(--font-sans);letter-spacing:-.7px}
+.vant .it{display:flex;gap:12px;height:100px;width:100%;align-items:flex-start}
+.vant .it img{width:48px;height:48px;flex:none}
+.vant .it .t{flex:1;min-width:1px;display:flex;flex-direction:column;gap:8px}
+.vant .it .t b{font:700 20px/1 var(--font-sans)}
+.vant .it .t p{font:400 20px/1.2 var(--font-sans);letter-spacing:-.6px}
+
+.popup{position:absolute;top:854px;width:220px;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #737373;border-radius:6px;overflow:hidden}
+.popup .hd{display:flex;gap:16px;align-items:center;width:100%}
+.popup .hd img{width:32px;height:32px;flex:none}
+.popup .hd span{flex:1;min-width:1px;font:600 16px/20px var(--font-graphik);letter-spacing:-.16px;color:#020617}
+.popup p{font:400 14px/18px var(--font-graphik);color:var(--neutral-700)}
+
+/* ---------- animações de entrada ----------
+   Regra de ouro: o estado final de cada animação é o layout do Figma
+   (sem fill-mode "forwards" em transform), então o repouso é idêntico. */
+:root{--ease-out:cubic-bezier(.16,.84,.24,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* revelação por máscara (texto sobe de dentro de uma "janela") */
+.mk{display:block;overflow:hidden;padding:.14em 0;margin:-.14em 0}
+.mk.i{display:inline-block;vertical-align:top}
+.mk>span{display:block}
+p:has(>.mk){display:flow-root} /* impede a margem negativa da máscara de vazar e mexer no layout */
+
+@keyframes up{from{transform:translateY(115%)}}
+@keyframes sweep{from{transform:translate(34%,26%) rotate(7deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(110px) scale(.93);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.35) rotate(-22deg);opacity:0}55%{transform:scale(1.14) rotate(5deg);opacity:1}78%{transform:scale(.97) rotate(-1.5deg)}100%{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+.slide.on .cv-blob1{animation:sweep 1.25s var(--ease-out) .05s backwards}
+.slide.on .cv-blob2{animation:sweep 1.25s var(--ease-out) .22s backwards}
+/* a garota só entra quando o 2º bloco amarelo termina (.22s + 1.25s = 1.47s) */
+.slide.on .cv-girl{animation:rise 1.2s var(--ease-out) 1.5s backwards}
+.slide.on .cv-logo{animation:pop .95s var(--ease-out) 1s backwards}
+.slide.on .mk>span{animation:up .95s var(--ease-out) var(--d,0s) backwards}
+
+/* ----- efeitos reutilizáveis (cada elemento define o atraso em --d) ----- */
+@keyframes fxUp{from{transform:translateY(var(--dy,28px));opacity:0}}
+@keyframes fxPop{from{transform:scale(.9) translateY(18px);opacity:0}}
+@keyframes fxFade{from{opacity:0}}
+@keyframes fxDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* o carro desliza 220px (da direita para a esquerda, de frente) enquanto surge com fade, e desacelera até a posição final */
+@keyframes fxCar{from{transform:translateX(220px);opacity:0}60%{opacity:1}}
+@keyframes fxRing{from{transform:scale(.4) rotate(-30deg);opacity:0}60%{transform:scale(1.06) rotate(3deg)}}
+.slide.on .fx-up{animation:fxUp .9s var(--ease-out) var(--d,0s) backwards}
+/* case 2: a mão sobe girando em torno de um eixo fixo na linha do braço, mas bem abaixo da tela (y=1500):
+   assim a ponta cortada do braço fica sempre fora da área visível durante o arco. Vem de baixo pela esquerda
+   e cruza por trás da caixa de formatos. (O balanço contínuo depois usa o eixo na base do braço, y=1090.) */
+.hand-in{position:absolute;inset:0;transform-origin:1170px 1500px}
+@keyframes handIn{0%{transform:rotate(-62deg);opacity:0}14%{opacity:1}100%{transform:rotate(0)}}
+.slide.on .hand-in{animation:handIn 2.1s cubic-bezier(.25,.6,.2,1) .8s backwards}
+
+/* case 3: sorvete pingando da ponta do cone. O SVG vive DENTRO do contêiner da foto (coordenadas = foto: 808x786,
+   offset 1112/294), então acompanha escala, entrada e qualquer movimento da imagem. Ponta do cone ≈ (225,557);
+   a gota cai ~84px até a madeira (y≈668), onde forma uma pocinha que permanece e cresce a cada gota. As gotas são criadas por JS (tamanho, posição e tempos sorteados). */
+.drips{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.drips .dr,.drips .sp,.drips .th,.drips .pu{opacity:0;transform-box:fill-box}
+.drips .dr,.drips .th{transform-origin:50% 0}
+.drips .sp,.drips .pu{transform-origin:50% 50%}
+body.still .drips{display:none}
+
+/* revelação de baixo para cima (fotos do resumo) + zoom-out suave da imagem */
+@keyframes fxReveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fxZoom{from{transform:scale(1.18)}}
+.slide.on .fx-reveal{animation:fxReveal 1.1s cubic-bezier(.65,0,.2,1) var(--d,0s) backwards}
+.slide.on .fx-zoom{animation:fxZoom 1.8s var(--ease-out) var(--d,0s) backwards}
+
+/* hover das fotos do resumo: o cartão sobe, a foto dá zoom e acompanha o mouse (--lx/--ly de -1 a 1) */
+.rs-col{transition:translate .55s var(--ease-out),filter .55s ease;cursor:pointer}
+.rs-col img{transition:scale .7s var(--ease-out),translate .45s ease-out}
+.rs-col.hov{translate:0 -14px;filter:drop-shadow(0 24px 28px rgba(0,0,0,.32));z-index:2}
+.rs-col.hov img{scale:1.1;translate:calc(var(--lx,0)*-16px) calc(var(--ly,0)*-16px)}
+.rs-lbl{transition:translate .55s var(--ease-out);pointer-events:none}
+.rs-lbl.hov{translate:0 -14px;z-index:3}
+
+/* sobe de baixo para cima, passa um pouco do ponto e assenta (bounce leve) */
+@keyframes fxBounce{from{transform:translateY(44px);opacity:0}55%{transform:translateY(-9px);opacity:1}78%{transform:translateY(3px)}to{transform:none;opacity:1}}
+.slide.on .fx-bounce{animation:fxBounce .95s cubic-bezier(.3,.7,.4,1) var(--d,0s) backwards}
+.slide.on .fx-pop{animation:fxPop .85s var(--ease-spring) var(--d,0s) backwards}
+.slide.on .fx-fade{animation:fxFade .9s ease var(--d,0s) backwards}
+.slide.on .fx-draw{animation:fxDraw .6s cubic-bezier(.5,0,.2,1) var(--d,0s) backwards}
+.slide.on .fx-car{animation:fxCar 1.4s var(--ease-out) var(--d,0s) backwards}.slide.on .fx-ring{animation:fxRing 1.2s var(--ease-out) var(--d,0s) backwards}
+/* parallax do case 1: carro e camada de cima andam juntos */
+.c1-car{translate:calc(var(--mx,0)*-7px) calc(var(--my,0)*-4px)}
+.c1-ring{translate:calc(var(--mx,0)*9px) calc(var(--my,0)*5px)}
+
+/* balanço contínuo da mão (case 2): gira em torno da base do braço, que sai pela borda de baixo (~x1170).
+   O ângulo é calculado em JS (soma de oscilações com ritmos diferentes), para o movimento não ser regular. */
+.sway{position:absolute;inset:0;pointer-events:none;transform-origin:1170px 1090px}
+
+/* parallax suave com o mouse (propriedade `translate`, independente do transform das animações) */
+.px{will-change:translate}
+.cv-girl{translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-9px)}
+.cv-blob1{translate:calc(var(--mx,0)*18px) calc(var(--my,0)*12px)}
+.cv-blob2{translate:calc(var(--mx,0)*30px) calc(var(--my,0)*20px)}
+.cv-logo{translate:calc(var(--mx,0)*-6px) calc(var(--my,0)*-4px)}
+
+/* ---------- navegação (fora da arte, aparece ao mover o mouse) ---------- */
+#nav{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:7px 14px;border-radius:99px;
+  background:rgba(33,33,33,.82);color:#fff;font:600 13px/1 'Inter',sans-serif;opacity:0;transition:opacity .3s;z-index:10;backdrop-filter:blur(6px)}
+body.show #nav,#nav:hover,#nav:focus-within{opacity:1}
+#nav button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+#nav button:hover{background:var(--primary);color:#000}
+#nav button:focus-visible{outline:2px solid var(--primary)}
+#nav .dots{display:flex;gap:7px}
+#nav .dots button{width:9px;height:9px;background:rgba(255,255,255,.4);border-radius:99px}
+#nav .dots button[aria-current="true"]{background:var(--primary);width:22px}
+#nav .n{min-width:34px;text-align:center;letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){
+  .slide,.slide.on{transition:none}
+  .slide.on *{animation:none!important}
+  .cv-girl,.cv-blob1,.cv-blob2,.cv-logo,.c1-car,.c1-ring{translate:none!important}
+  .rs-col,.rs-col img,.rs-lbl{transition:none!important;translate:none!important;scale:none!important;filter:none!important}
+  .drips{display:none}
+}
