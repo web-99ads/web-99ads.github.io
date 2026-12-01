@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Página não encontrada — 99</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:'DiDi Sans Pro';font-weight:400;src:url('/brand/fonts/DiDiSans-Pro-Regular.otf') format('opentype');font-display:swap}
+@font-face{font-family:'DiDi Sans Pro';font-weight:500;src:url('/brand/fonts/DiDiSans-Pro-Medium.otf') format('opentype');font-display:swap}
+@font-face{font-family:'DiDi Sans Pro';font-weight:700;src:url('/brand/fonts/DiDiSans-Pro-Bold.otf') format('opentype');font-display:swap}
+@font-face{font-family:'DiDi Sans Pro';font-weight:800;src:url('/brand/fonts/DiDiSans-Pro-ExtraBold.otf') format('opentype');font-display:swap}
+:root{
+  --primary:#ffdd00;--primary-deep:#ffc800;--ink:#212121;--road:#2b2b2b;--road-line:#f1f1f1;
+  --font:'DiDi Sans Pro','Inter',system-ui,sans-serif;
+  --road-h:22vh;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--primary);color:var(--ink);font-family:var(--font);overflow:hidden;position:relative;-webkit-font-smoothing:antialiased}
+body::before{ /* grade suave de "mapa" */
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(33,33,33,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(33,33,33,.06) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:linear-gradient(#000 40%,transparent 85%);-webkit-mask-image:linear-gradient(#000 40%,transparent 85%);
+  transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-10px))
+}
+.logo{position:absolute;left:clamp(20px,4vw,48px);top:clamp(18px,3.5vw,40px);height:34px;z-index:5}
+.logo img{height:100%;display:block}
+
+/* ---------- texto central ---------- */
+main{position:absolute;inset:0 0 var(--road-h) 0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 20px 17vh;text-align:center;z-index:3}
+.code{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.2vw,16px);font-weight:800;font-size:clamp(110px,24vw,280px);line-height:.85;letter-spacing:-.06em;margin:0;
+  transform:translate(calc(var(--mx,0)*10px),calc(var(--my,0)*6px))}
+.code span{display:block}
+.pin{position:relative;width:.72em;height:.9em;margin:0 .02em;cursor:pointer;transform-origin:50% 100%;animation:pinfloat 2.4s ease-in-out infinite}
+.pin svg{width:100%;height:100%;display:block;overflow:visible}
+.pin.hop{animation:pinhop .6s cubic-bezier(.3,1.6,.5,1)}
+.pin::after{content:'';position:absolute;left:50%;bottom:-.04em;width:.5em;height:.07em;margin-left:-.25em;border-radius:50%;background:rgba(33,33,33,.22);animation:shadow 2.4s ease-in-out infinite;z-index:-1}
+@keyframes pinfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-.07em)}}
+@keyframes shadow{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.75);opacity:.6}}
+@keyframes pinhop{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-.22em) scale(.94,1.08)}70%{transform:translateY(0) scale(1.06,.94)}100%{transform:translateY(0) scale(1,1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+h1{font-size:clamp(24px,3.6vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:800;margin:clamp(14px,2.4vh,26px) 0 8px}
+.sub{max-width:520px;margin:0 auto;font-size:clamp(15px,1.5vw,19px);line-height:1.4;font-weight:500;opacity:.8}
+.cta{margin-top:clamp(18px,3vh,28px);display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:14px 26px;font:700 16px/1 var(--font);cursor:pointer;
+  transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cta:hover{transform:translateY(-2px)}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.cta svg{width:18px;height:18px;transition:transform .25s}
+.cta:hover svg{transform:translateX(-4px)}
+.cta:focus-visible,.pin:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.hint{margin-top:16px;font-size:13px;font-weight:500;opacity:.65;display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+kbd{display:inline-block;min-width:26px;padding:3px 7px;border-radius:6px;background:rgba(33,33,33,.1);border-bottom:2px solid rgba(33,33,33,.3);font:700 12px/1 var(--font);text-align:center}
+
+/* ---------- cenário ---------- */
+.skyline{position:absolute;left:0;right:0;bottom:var(--road-h);height:24vh;z-index:1;pointer-events:none;overflow:hidden}
+.sky-l{position:absolute;left:0;bottom:0;height:100%;width:200%;display:flex;animation:slide 60s linear infinite;will-change:transform}
+.sky-l svg{height:100%;width:50%;flex:none;display:block}
+@keyframes slide{to{transform:translateX(-50%)}}
+.sky-l.far{opacity:.28;height:84%;animation-duration:110s}
+.sky-l.near{opacity:.9}
+
+.billboard{position:absolute;right:clamp(16px,6vw,110px);bottom:calc(var(--road-h) + 4vh);z-index:2;width:clamp(150px,19vw,250px);transform-origin:50% 100%;transition:transform .3s;pointer-events:none}
+.billboard.flash .panel{animation:flash .7s}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:10px;padding:12px 12px 14px;text-align:center;position:relative}
+.panel::before{content:'ANÚNCIO';position:absolute;left:10px;top:-11px;background:var(--ink);color:var(--primary);font:800 10px/1 var(--font);letter-spacing:.12em;padding:4px 7px;border-radius:4px}
+.slot{border:2px dashed rgba(33,33,33,.4);border-radius:6px;padding:12px 6px;font-weight:800;font-size:clamp(12px,1.3vw,16px);line-height:1.15;letter-spacing:-.01em}
+.slot small{display:block;margin-top:6px;font-weight:500;font-size:11px;opacity:.65;letter-spacing:0}
+.leg{display:flex;justify-content:space-between;padding:0 18%}
+.leg i{width:7px;height:clamp(40px,7vh,70px);background:var(--ink);display:block}
+@keyframes flash{0%,100%{background:#fff}25%,75%{background:var(--primary-deep)}50%{background:#fff}}
+
+.road{position:absolute;left:0;right:0;bottom:0;height:var(--road-h);background:var(--road);z-index:2;border-top:6px solid #444}
+.road::before{content:'';position:absolute;left:0;right:0;top:48%;height:6px;
+  background:repeating-linear-gradient(90deg,var(--road-line) 0 56px,transparent 56px 112px);animation:dash .55s linear infinite}
+@keyframes dash{to{background-position-x:-112px}}
+
+/* ---------- carro ---------- */
+.car{position:absolute;left:0;bottom:calc(var(--road-h) * .5 - 14px);width:clamp(150px,17vw,230px);z-index:4;will-change:transform;pointer-events:none}
+.car svg{display:block;width:100%;overflow:visible}
+.car-body{transform-origin:50% 100%;animation:bump .5s ease-in-out infinite}
+@keyframes bump{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin .45s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.honk{position:absolute;left:62%;top:-34px;background:#fff;border:3px solid var(--ink);border-radius:14px 14px 14px 2px;padding:5px 11px;font:800 17px/1 var(--font);white-space:nowrap;opacity:0;transform:scale(.4);transform-origin:0 100%}
+.honk.on{animation:honk .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes honk{0%{opacity:0;transform:scale(.4) rotate(-6deg)}20%{opacity:1;transform:scale(1.1) rotate(3deg)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-8px)}}
+.speed{position:absolute;right:100%;top:30%;width:60px;height:34px;pointer-events:none}
+.speed i{position:absolute;right:0;height:3px;border-radius:3px;background:rgba(255,255,255,.6);width:var(--w);top:var(--t);opacity:var(--o,0);transition:opacity .2s}
+
+/* ---------- confete de pinos ---------- */
+.dot{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:9;background:var(--ink);animation:pop .8s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+
+/* ---------- entrada ---------- */
+.in{opacity:0;transform:translateY(18px);animation:in .7s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:var(--d,0s)}
+@keyframes in{to{opacity:1;transform:none}}
+
+@media (max-width:640px){.billboard{display:none}.hint .kb,.hint .ms{display:none}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+  .in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+  <a class="logo in" style="--d:.05s" href="javascript:history.back()" aria-label="Voltar"><img src="/brand/logos/logo-99.svg" alt="99"></a>
+
+  <div class="skyline" aria-hidden="true">
+    <div class="sky-l far" id="far"></div>
+    <div class="sky-l near" id="near"></div>
+  </div>
+
+  <aside class="billboard" id="bb" aria-hidden="true">
+    <div class="panel"><div class="slot">Espaço disponível<small>Mas esta página, não.</small></div></div>
+    <div class="leg"><i></i><i></i></div>
+  </aside>
+
+  <main>
+    <p class="code in" style="--d:.1s" aria-label="Erro 404">
+      <span>4</span>
+      <span class="pin" id="pin" role="button" tabindex="0" aria-label="Pino do mapa: clique para pular">
+        <svg viewBox="0 0 100 125" aria-hidden="true">
+          <path d="M50 0C22.4 0 0 22.4 0 50c0 36 50 75 50 75s50-39 50-75C100 22.4 77.6 0 50 0z" fill="#212121"/>
+          <circle cx="50" cy="50" r="31" fill="#ffdd00"/>
+          <g id="eyes">
+            <ellipse class="eye" cx="40" cy="48" rx="5.5" ry="7.5" fill="#212121"/>
+            <ellipse class="eye" cx="60" cy="48" rx="5.5" ry="7.5" fill="#212121"/>
+          </g>
+          <path d="M38 60q12 11 24 0" stroke="#212121" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>4</span>
+    </p>
+    <h1 class="in" style="--d:.25s">Opa, essa rota não existe.</h1>
+    <p class="sub in" style="--d:.35s">A página que você procura saiu do mapa ou nunca esteve nele. Confira o endereço e tente de novo.</p>
+    <button class="cta in" style="--d:.45s" id="back" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Voltar
+    </button>
+    <p class="hint in" style="--d:.55s"><span class="kb"><kbd>←</kbd> <kbd>→</kbd> dirigir</span><span class="kb">·</span><span><kbd>Espaço</kbd> buzinar</span><span class="ms">·</span><span class="ms">mova o mouse e o carro te segue</span></p>
+  </main>
+
+  <div class="car" id="car">
+    <div class="honk" id="honk">BIIIP!</div>
+    <div class="speed" id="speed"><i style="--w:44px;--t:2px"></i><i style="--w:30px;--t:14px"></i><i style="--w:52px;--t:26px"></i></div>
+    <svg viewBox="0 0 230 90" aria-hidden="true">
+      <ellipse cx="115" cy="86" rx="92" ry="5" fill="rgba(0,0,0,.35)"/>
+      <g class="car-body">
+        <path d="M14 62c0-10 4-16 14-18l30-6c10-12 22-20 38-20h26c14 0 24 8 34 24l22 4c10 2 16 8 16 16v6c0 3-2 5-5 5H20c-4 0-6-3-6-6z" fill="#ffdd00" stroke="#212121" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M70 38c8-9 16-14 28-14h20v18H66z" fill="#2b2b2b" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M126 24h8c10 0 18 6 26 18h-34z" fill="#2b2b2b" stroke="#212121" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M124 24v18" stroke="#ffdd00" stroke-width="5"/>
+        <rect x="196" y="52" width="12" height="7" rx="3" fill="#fff" stroke="#212121" stroke-width="2.5"/>
+        <rect x="14" y="52" width="9" height="7" rx="3" fill="#e53935" stroke="#212121" stroke-width="2.5"/>
+        <rect x="96" y="12" width="46" height="13" rx="5" fill="#212121"/>
+        <text x="119" y="22.5" text-anchor="middle" font-family="DiDi Sans Pro,Inter,sans-serif" font-weight="800" font-size="10" fill="#ffdd00" letter-spacing=".5">99</text>
+      </g>
+      <g>
+        <circle cx="62" cy="70" r="15" fill="#212121"/><g class="wheel"><circle cx="62" cy="70" r="7" fill="#d4d4d4"/><path d="M62 63v14M55 70h14" stroke="#212121" stroke-width="2.5"/></g>
+        <circle cx="166" cy="70" r="15" fill="#212121"/><g class="wheel"><circle cx="166" cy="70" r="7" fill="#d4d4d4"/><path d="M166 63v14M159 70h14" stroke="#212121" stroke-width="2.5"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="road" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* skyline gerada em SVG (duas camadas; cada uma tem 2 cópias para o loop) */
+  function skyline(seed,min,max,fill){
+    var s=seed,r=function(){s=(s*9301+49297)%233280;return s/233280},x=0,w=1600,h=200,out='';
+    while(x<w){
+      var bw=40+r()*70,bh=min+r()*(max-min);
+      out+='<rect x="'+x+'" y="'+(h-bh)+'" width="'+bw+'" height="'+bh+'" rx="3"/>';
+      if(r()>.5){var n=Math.floor(bw/18);for(var i=0;i<n;i++)out+='<rect x="'+(x+8+i*18)+'" y="'+(h-bh+10)+'" width="8" height="10" rx="2" fill="#ffdd00"/>'}
+      x+=bw+(r()<.3?0:6+r()*22);
+    }
+    var svg='<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" fill="'+fill+'">'+out+'</svg>';
+    return svg+svg;
+  }
+  $('far').innerHTML=skyline(7,50,140,'#212121');
+  $('near').innerHTML=skyline(23,30,110,'#212121');
+
+  /* carro: segue o mouse (x) ou as setas; posição com easing */
+  var car=$('car'),honk=$('honk'),speed=$('speed').children;
+  var W=innerWidth,cw=car.offsetWidth,pos=-cw,target=W*.5-cw/2,keys={},last=0,vel=0;
+  addEventListener('resize',function(){W=innerWidth;cw=car.offsetWidth});
+  function clamp(v){return Math.max(-cw*.1,Math.min(W-cw*.9,v))}
+  addEventListener('pointermove',function(e){
+    target=clamp(e.clientX-cw/2);
+    var nx=e.clientX/W-.5,ny=e.clientY/innerHeight-.5;
+    document.documentElement.style.setProperty('--mx',nx.toFixed(3));
+    document.documentElement.style.setProperty('--my',ny.toFixed(3));
+  });
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a'){keys.l=1;e.preventDefault()}
+    else if(e.key==='ArrowRight'||e.key==='d'){keys.r=1;e.preventDefault()}
+    else if(e.code==='Space'&&document.activeElement===document.body){e.preventDefault();beep()}
+  });
+  addEventListener('keyup',function(e){
+    if(e.key==='ArrowLeft'||e.key==='a')keys.l=0;
+    if(e.key==='ArrowRight'||e.key==='d')keys.r=0;
+  });
+  function frame(t){
+    var dt=Math.min(40,t-last||16);last=t;
+    if(keys.l)target=clamp(target-dt*.9);
+    if(keys.r)target=clamp(target+dt*.9);
+    var d=target-pos;pos+=d*Math.min(1,dt*(reduce?1:.006));
+    vel+=((d)-vel)*.1;
+    var tilt=Math.max(-4,Math.min(4,vel*.03));
+    car.style.transform='translateX('+pos.toFixed(1)+'px) rotate('+tilt.toFixed(2)+'deg)';
+    var a=Math.min(1,Math.abs(vel)/80);
+    for(var i=0;i<speed.length;i++)speed[i].style.setProperty('--o',vel>8?a:0);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* buzina: balão, pino pula, anúncio pisca, pinos voam */
+  var pin=$('pin'),bb=$('bb');
+  function beep(){
+    honk.classList.remove('on');void honk.offsetWidth;honk.classList.add('on');
+    bb.classList.remove('flash');void bb.offsetWidth;bb.classList.add('flash');
+    hop();
+    var r=car.getBoundingClientRect();
+    for(var i=0;i<10;i++){
+      var d=document.createElement('i');d.className='dot';
+      d.style.left=(r.right-30)+'px';d.style.top=(r.top+10)+'px';
+      var ang=-Math.PI*(.15+Math.random()*.7),len=60+Math.random()*80;
+      d.style.setProperty('--x',Math.cos(ang)*len+'px');d.style.setProperty('--y',Math.sin(ang)*len+'px');
+      document.body.appendChild(d);setTimeout(function(n){n.remove()},850,d);
+    }
+  }
+  function hop(){pin.classList.remove('hop');void pin.offsetWidth;pin.classList.add('hop')}
+  addEventListener('pointerdown',function(e){if(!e.target.closest('button,a'))beep()});
+  pin.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();hop()}});
+
+  /* olhos do pino seguem o mouse */
+  var eyes=$('eyes');
+  addEventListener('pointermove',function(e){
+    var b=pin.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height*.4;
+    var dx=Math.max(-1,Math.min(1,(e.clientX-cx)/300)),dy=Math.max(-1,Math.min(1,(e.clientY-cy)/300));
+    eyes.setAttribute('transform','translate('+(dx*4).toFixed(2)+','+(dy*3).toFixed(2)+')');
+  });
+
+  /* botão voltar: página anterior se houver, senão recarrega o endereço */
+  $('back').addEventListener('click',function(){
+    if(history.length>1)history.back();else location.reload();
+  });
+})();
+</script>
+</body>
+</html>
