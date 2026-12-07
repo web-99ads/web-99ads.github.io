@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verão 99 — Pacotes 99 Ads</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="alternate" type="application/pdf" href="verao-99.pdf" title="Verão 99 — Pacotes 99 Ads (PDF)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../core/base.css">
+<style>
+/* ---------- Verão 99 v1: blocos próprios deste deck (layout = Figma "Verão 99") ---------- */
+:root{--ink:rgba(33,33,33,.7)}
+/* bloco de texto vertical: rótulo 40, título 72, apoio 36 e texto 30/36 (maior que o do core) */
+.vtb{gap:24px;color:var(--ink)}
+.vtb .top{gap:8px}
+.vtb .eyebrow{font:700 40px/1 'Inter',sans-serif;letter-spacing:-.8px;text-transform:uppercase}
+.vtb .h{font:400 72px/1 var(--font-sans);letter-spacing:-1.8px}
+.vtb .sub{font:400 36px/40px var(--font-sans);letter-spacing:-.9px;color:var(--neutral-700)}
+.vtb .p{font:400 30px/36px var(--font-sans);letter-spacing:-.75px}
+.vtb.wh{color:#fff}
+.pp{font:400 30px/36px var(--font-sans);letter-spacing:-.75px;color:var(--ink)}
+.pp b{font-weight:700}
+.logo{position:absolute;width:73.039px;height:19px}
+.logo.w{filter:invert(1)}
+.nota{font:400 18px/1.2 var(--font-sans);color:var(--ink)}
+
+/* ---------- animações próprias (repouso = layout do Figma) ---------- */
+/* foto de fundo: zoom-out lento (Ken Burns) */
+@keyframes fxKb{from{transform:scale(1.12)}}
+.slide.on .fx-kb{animation:fxKb 6s cubic-bezier(.2,.6,.3,1) backwards}
+/* revelação da esquerda para a direita */
+@keyframes fxWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.slide.on .fx-wipe{animation:fxWipe 1.1s cubic-bezier(.65,0,.2,1) var(--d,0s) backwards}
+/* linha que se desenha de cima para baixo */
+@keyframes fxDrawV{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.slide.on .fx-drawv{animation:fxDrawV .7s cubic-bezier(.5,0,.2,1) var(--d,0s) backwards}
+/* mão com celular: sobe de baixo girando levemente */
+@keyframes fxHand{from{transform:translateY(420px) rotate(-8deg);opacity:0}25%{opacity:1}}
+.slide.on .fx-hand{transform-origin:50% 100%;animation:fxHand 1.3s var(--ease-out) var(--d,0s) backwards}
+/* pessoas recortadas: sobem e assentam */
+@keyframes fxRise{from{transform:translateY(90px) scale(.96);opacity:0}}
+.slide.on .fx-rise{animation:fxRise 1.3s var(--ease-out) var(--d,0s) backwards}
+/* colunas das tabelas: sobem em sequência, coluna a coluna */
+@keyframes fxCol{from{transform:translateY(34px);opacity:0}}
+.slide.on .fx-col{animation:fxCol .8s var(--ease-out) var(--d,0s) backwards}
+/* parallax suave com o mouse */
+.cv-bg{left:0;top:0;translate:calc(var(--mx,0)*-10px) calc(var(--my,0)*-6px)}
+.cv-tx{translate:calc(var(--mx,0)*8px) calc(var(--my,0)*5px)}
+.sg-casal .fx-rise{transform-origin:100% 100%} /* encosta na direita e embaixo, como no Figma: sem parallax e sem vão durante a entrada */
+@media (prefers-reduced-motion:reduce){.cv-bg,.cv-tx{translate:none!important}}
+
+/* capa */
+.cv1{font:400 120px/120px 'Inter',sans-serif;letter-spacing:-2.4px}
+.cv2{font:800 120px/120px 'Inter',sans-serif;letter-spacing:-2.4px}
+
+/* movimento: texto na tela do celular (inclinado como o celular, 5,48°) */
+.mv-tx{position:absolute;width:249.33px;transform-origin:0 0;transform:rotate(5.48deg);color:#212121}
+.mv-n{width:235px;font:700 117.15px/1 var(--font-sans);letter-spacing:-2.93px}
+.mv-d{margin-top:5.9px;text-align:center;font:400 28.95px/32.17px var(--font-sans);letter-spacing:-.72px}
+.mv-d b{font-weight:700}
+
+/* audiência: tabela de perfis */
+.au-l{position:absolute;left:100px;width:242px;height:54px;display:flex;align-items:center;justify-content:flex-end;font:500 26.43px/1 var(--font-sans);letter-spacing:-.66px;color:var(--ink)}
+.au-c{position:absolute;width:484px;height:54px;padding:15px 18px;background:#fff;font:400 24.13px/1 var(--font-sans);color:var(--ink)}
+.au-c.hd{background:var(--primary);font-weight:700}
+
+/* segmentação: cartões amarelos */
+.sg{position:absolute;left:614px;width:539px;display:flex;gap:18px;padding:18px;background:var(--primary);border-radius:6px;color:var(--ink)}
+.sg img{width:51px;height:51px;flex:none;opacity:.7}
+.sg .t{flex:1;min-width:1px;padding-top:11px;display:flex;flex-direction:column;gap:10px}
+.sg b{font:700 22.07px/23.54px var(--font-sans);text-transform:uppercase}
+.sg ul{padding-left:33px;font:400 22.07px/25.01px var(--font-sans)}
+.sg li{position:relative}
+.sg li::before{content:'';position:absolute;left:-17px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:currentColor}
+
+/* setores: cartões escuros */
+.st{position:absolute;top:342px;width:399px;height:364px;padding:28.75px;display:flex;flex-direction:column;gap:19.16px;background:var(--ink);border-radius:14.37px;color:#f1f1f1}
+.st .k{font:400 19.16px/1 var(--font-sans)}
+.st .v{font:700 71.87px/1 'Inter',sans-serif;letter-spacing:-4.31px;color:var(--primary);white-space:nowrap}
+.st .d{font:400 19.16px/23.96px var(--font-sans)}
+.st .ln{height:0;border-top:1.2px solid rgba(241,245,249,.4)}
+
+/* formatos: cartões abaixo dos celulares */
+.fc{position:absolute;top:739px;width:278px;min-height:133px;padding:18px;display:flex;gap:18px;border:1.13px solid #9ca3af;border-radius:6.79px;color:var(--neutral-700)}
+.fc img{width:45px;height:45px;flex:none}
+.fc .t{flex:1;min-width:1px;display:flex;flex-direction:column;gap:4px;font:400 15.84px/22.63px var(--font-sans)}
+.fc b{font-weight:700}
+
+/* tabelas de pacotes (grade: rótulos + colunas de 16px de respiro entre os cartões) */
+.tb{position:absolute;display:grid}
+.tl{padding:14.18px 24px;background:#fff;border-left:1.18px solid #d4d4d4;text-align:right;text-transform:uppercase;font:500 18.9px/1 'Inter',sans-serif;color:#000}
+.tl.g{background:#f3f4f6}.tl.bd{font-weight:700}
+.tl.first{border-top:1.18px solid #d4d4d4;border-top-left-radius:14.18px;padding-top:28.36px}
+.tl.last{border-bottom:1.18px solid #d4d4d4;border-bottom-left-radius:14.18px}
+.tc{padding:14.18px 24px;font:500 18.9px/1 'Inter',sans-serif;color:#000}
+.tc.ad{background:#f5d500}.tc.al{background:#ffdd00}.tc.bd{background:#f3be00}.tc.bl{background:#ffc800}
+.tc.hd{padding-top:28.36px;padding-bottom:14px;font-weight:700;text-transform:uppercase;border-radius:14.18px 14.18px 0 0}
+.tc.u{text-transform:uppercase}.tc.sb{font-weight:600}
+.tc.sm{font-size:18px;line-height:1.15}
+.tc.ds{font:400 18px/22px var(--font-sans);letter-spacing:-.45px;color:var(--foreground)}
+.tc.inv{font:700 22px/1 'Inter',sans-serif;border-radius:0 0 14.18px 14.18px}
+.slide[data-name="envelopamento"] .tc.sm{font-size:16px}
+.nota{white-space:nowrap}
+.slide[data-name="turbo trade"] .tc{padding-left:20px;padding-right:10px}
+.slide[data-name="turbo trade"] .tc.sm{white-space:nowrap}
+/* slide 5: as imagens da direita continuam além do palco (janelas mais largas ou mais altas que 16:9) */
+#stage{overflow:visible}
+.slide{overflow:hidden}
+.slide[data-name="segmentação"],.slide[data-name="capa"],.slide[data-name="movimento"],.slide[data-name="trajeto"]{overflow:visible}
+.sg-bg{left:1351px;top:0;width:788px;height:1080px}
+.sg-bg .bx{position:absolute;left:0;top:0;width:788px;height:1080px;overflow:hidden}
+.sg-bg .bx:nth-child(2){left:0}
+.sg-bg .bx:nth-child(5),.sg-bg .bx:nth-child(6){left:0}
+.sg-bg img{position:absolute;left:-292px;top:0;width:1080px;height:1080px;max-width:none}
+.sg-casal img{position:absolute;top:0;max-width:none}
+/* o casal encosta sempre no fim da página: desce o que sobra da janela abaixo do palco (--ey, 0 em 16:9) */
+.sg-casal{translate:0 var(--ey,0px)}
+/* fotos que continuam além do palco: mosaico espelhado (capa, trajeto) e faixas com cópia espelhada à direita (movimento) */
+.mosaic{position:absolute}
+.mosaic img{position:absolute;max-width:none}
+@keyframes fxWipe2{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -1400px 0 0)}}
+.slide.on .fx-wipe2{animation:fxWipe2 1.1s cubic-bezier(.65,0,.2,1) var(--d,0s) backwards}
+.fx-wipe2 .bx{position:absolute;inset:0;overflow:hidden}
+.fx-wipe2 .bx img{position:absolute;max-width:none}
+/* a mão com o celular encosta sempre no fim da página (desce o que sobra abaixo do palco) */
+.mv-hand{translate:0 var(--ey,0px)}
+/* impressão / PDF: só o enquadramento do Figma (as extensões além do palco fariam o Chrome encolher as páginas) */
+@media print{
+  .mosaic img:not(:nth-child(5)),.sg-bg .bx:not(:first-child),.fx-wipe2 .bx+.bx{display:none}
+  .sg-casal{width:944px!important;overflow:hidden}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ 1. CAPA ============ -->
+<section class="slide" data-name="capa" aria-label="Capa">
+  <div class="a cv-bg"><div class="mosaic fx-kb" style="left:-3384.00px;top:-1727.00px;width:8286.00px;height:4662.00px;transform-origin:4344.00px 2267.00px"><img src="assets/capa-bg.webp" alt="" style="left:0.00px;top:0.00px;width:2762.00px;height:1554.00px;transform:scale(-1,-1)"><img src="assets/capa-bg.webp" alt="" style="left:2762.00px;top:0.00px;width:2762.00px;height:1554.00px;transform:scale(1,-1)"><img src="assets/capa-bg.webp" alt="" style="left:5524.00px;top:0.00px;width:2762.00px;height:1554.00px;transform:scale(-1,-1)"><img src="assets/capa-bg.webp" alt="" style="left:0.00px;top:1554.00px;width:2762.00px;height:1554.00px;transform:scale(-1,1)"><img src="assets/capa-bg.webp" alt="Casal sorrindo na praia, entre coqueiros, com coco e bola de praia" style="left:2762.00px;top:1554.00px;width:2762.00px;height:1554.00px"><img src="assets/capa-bg.webp" alt="" style="left:5524.00px;top:1554.00px;width:2762.00px;height:1554.00px;transform:scale(-1,1)"><img src="assets/capa-bg.webp" alt="" style="left:0.00px;top:3108.00px;width:2762.00px;height:1554.00px;transform:scale(-1,-1)"><img src="assets/capa-bg.webp" alt="" style="left:2762.00px;top:3108.00px;width:2762.00px;height:1554.00px;transform:scale(1,-1)"><img src="assets/capa-bg.webp" alt="" style="left:5524.00px;top:3108.00px;width:2762.00px;height:1554.00px;transform:scale(-1,-1)"></div></div>
+  <div class="a fx-fade" style="--d:.2s;left:-4000px;top:-2000px;width:4000px;height:5080px;background:rgba(14,100,167,.55)"></div>
+  <div class="a fx-fade" style="--d:.2s;left:0;top:-2000px;width:1163px;height:5080px;background:linear-gradient(to right,rgba(14,100,167,.55) 42.1%,rgba(14,100,167,0) 90.8%)"></div>
+  <div class="a cv-tx" style="left:192px;top:296px;width:700px;color:#fff">
+    <p class="cv1"><span class="mk" style="--d:.5s"><span>Projeto</span></span></p>
+    <p class="cv2"><span class="mk" style="--d:.65s"><span>Verão 99</span></span></p>
+  </div>
+  <p class="a fx-up" style="--d:1.1s;--dy:24px;left:192px;top:604px;width:533px;color:#fff;font:500 60px/1 var(--font-sans);letter-spacing:-1.5px">No verão, a cidade inteira sai de casa.<br>A 99 também!</p>
+</section>
+
+<!-- ============ 2. MOVIMENTO ============ -->
+<section class="slide" data-name="movimento" aria-label="Movimento">
+  <div class="vtb " style="left:100px;top:100px;width:468px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>movimento</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">A tardezinha <br>é o horário nobre do verão</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">No verão, o dia se estende. As pessoas saem mais, ficam mais tempo fora de casa e estão mais abertas a experimentar.<br><br>É a época em que o consumidor decide, em movimento, para onde vai em seguida.</p>
+  </div>
+  <div class="a fx-wipe2" style="--d:0.5s;left:675.88px;top:259.75px;width:1244.12px;height:373.25px"><div class="bx"><img class="fx-zoom" style="--d:0.5s;left:0.00px;top:-161.30px;width:1244.12px;height:829.40px" src="assets/mov-amigos.webp" alt="Amigos brindando em um terraço ao pôr do sol"></div><div class="bx" style="left:-1px;right:1px;transform-origin:100% 0;transform:scaleX(-1)"><img class="fx-zoom" style="--d:0.5s;left:0.00px;top:-161.30px;width:1244.12px;height:829.40px" src="assets/mov-amigos.webp" alt=""></div></div>
+  <div class="a fx-wipe2" style="--d:0.7s;left:900.66px;top:647.75px;width:1019.34px;height:272.50px"><div class="bx"><img class="fx-zoom" style="--d:0.7s;left:-224.80px;top:-557.00px;width:1244.10px;height:829.40px" src="assets/mov-amigos.webp" alt=""></div><div class="bx" style="left:-1px;right:1px;transform-origin:100% 0;transform:scaleX(-1)"><img class="fx-zoom" style="--d:0.7s;left:-224.80px;top:-557.00px;width:1244.10px;height:829.40px" src="assets/mov-amigos.webp" alt=""></div></div>
+  <div class="a mv-hand" style="left:538px;top:130px;width:941px;height:951px">
+    <div class="a fx-hand" style="--d:.9s;inset:0">
+      <div class="a" style="left:79.58px;top:-.3px;width:864.47px;height:912.7px;overflow:hidden;transform-origin:0 0;transform:rotate(5.002deg)"><img class="a" style="left:-376.2px;top:0;width:1369.1px;height:912.7px;max-width:none" src="assets/mov-mao.webp" alt="Mão segurando um celular com a tela amarela da 99"></div>
+      <div class="mv-tx" style="left:206.76px;top:308.91px">
+        <p class="mv-n fx-pop" style="--d:1.75s">+1Mi</p>
+        <p class="mv-d fx-up" style="--d:1.95s;--dy:16px">de <b>corridas</b> para bares, restaurantes e centros comerciais.</p>
+      </div>
+    </div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 3. TRAJETO ============ -->
+<section class="slide" data-name="trajeto" aria-label="Trajeto">
+  <div class="mosaic fx-kb" style="left:-1920.00px;top:-1520.00px;width:5760.00px;height:3900.00px;transform-origin:2880.00px 2060.00px"><img src="assets/trajeto-bg.webp" alt="" style="left:0.00px;top:0.00px;width:1920.00px;height:1300.00px;transform:scale(-1,-1)"><img src="assets/trajeto-bg.webp" alt="" style="left:1920.00px;top:0.00px;width:1920.00px;height:1300.00px;transform:scale(1,-1)"><img src="assets/trajeto-bg.webp" alt="" style="left:3840.00px;top:0.00px;width:1920.00px;height:1300.00px;transform:scale(-1,-1)"><img src="assets/trajeto-bg.webp" alt="" style="left:0.00px;top:1300.00px;width:1920.00px;height:1300.00px;transform:scale(-1,1)"><img src="assets/trajeto-bg.webp" alt="Amigos rindo e brindando em um bar à noite, com o celular da 99 na mesa" style="left:1920.00px;top:1300.00px;width:1920.00px;height:1300.00px"><img src="assets/trajeto-bg.webp" alt="" style="left:3840.00px;top:1300.00px;width:1920.00px;height:1300.00px;transform:scale(-1,1)"><img src="assets/trajeto-bg.webp" alt="" style="left:0.00px;top:2600.00px;width:1920.00px;height:1300.00px;transform:scale(-1,-1)"><img src="assets/trajeto-bg.webp" alt="" style="left:1920.00px;top:2600.00px;width:1920.00px;height:1300.00px;transform:scale(1,-1)"><img src="assets/trajeto-bg.webp" alt="" style="left:3840.00px;top:2600.00px;width:1920.00px;height:1300.00px;transform:scale(-1,-1)"></div>
+  <div class="vtb wh" style="left:100px;top:100px;width:465px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>TRAJETO</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Noites de verão sempre<br>pedem um rolê</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">Do bar ao restaurante, do restaurante ao próximo programa: o consumidor está relaxado, aberto e em deslocamento.<br><br>A 99 está em cada parada desse trajeto, e é nele que a sua marca pode aparecer.</p>
+  </div>
+  <div class="a fx-drawv" style="--d:1s;left:1349px;top:777px;width:4px;height:108px;background:#fff"></div>
+  <p class="a fx-up" style="--d:1.2s;--dy:20px;left:1383px;top:777px;width:437px;color:#fff;font:400 30px/36px var(--font-sans);letter-spacing:-.75px">O consumidor já saiu de casa para consumir. A 99 está no trajeto que conecta cada uma dessas paradas.</p>
+  <img class="logo fx-fade w" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 4. AUDIÊNCIA ============ -->
+<section class="slide" data-name="audiência" aria-label="Audiência">
+  <div class="vtb" style="left:100px;top:100px;width:624px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>AUDIÊNCIA</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Uma audiência ampla, com perfis para você escolher</p></div>
+  </div>
+  <p class="a pp fx-up" style="--d:.45s;--dy:26px;left:1395px;top:106px;width:425px">No verão, convivem públicos muito diferentes, cada um com seus próprios objetivos.<br><br>O pacote <b>Mar Aberto</b> fala com todos de uma vez, e o <b>Contextual</b> permite escolher com quem falar.</p>
+  
+  <div class="au-c hd fx-up" style="--d:0.55s;--dy:18px;left:360px;top:496px">Viajante</div>
+  <div class="au-c hd fx-up" style="--d:0.61s;--dy:18px;left:848px;top:496px">Família em férias</div>
+  <div class="au-c hd fx-up" style="--d:0.67s;--dy:18px;left:1336px;top:496px">Frequentador de litoral</div>
+  <p class="au-l fx-fade" style="--d:0.65s;top:555px">Onde está</p>
+  <div class="au-c fx-up" style="--d:0.65s;--dy:18px;left:360px;top:555px">Aeroporto, rodoviária, hotel</div>
+  <div class="au-c fx-up" style="--d:0.71s;--dy:18px;left:848px;top:555px">Resort, aluguel de temporada, mercado</div>
+  <div class="au-c fx-up" style="--d:0.77s;--dy:18px;left:1336px;top:555px">Praia, bar, restaurante</div>
+  <p class="au-l fx-fade" style="--d:0.75s;top:613px">Quando aparece</p>
+  <div class="au-c fx-up" style="--d:0.75s;--dy:18px;left:360px;top:613px">Chegada e partida</div>
+  <div class="au-c fx-up" style="--d:0.81s;--dy:18px;left:848px;top:613px">Todo o período da hospedagem</div>
+  <div class="au-c fx-up" style="--d:0.87s;--dy:18px;left:1336px;top:613px">Domingo às 18h, noites</div>
+  <p class="au-l fx-fade" style="--d:0.85s;top:672px">Estado mental</p>
+  <div class="au-c fx-up" style="--d:0.85s;--dy:18px;left:360px;top:672px">Lazer, alta disponibilidade</div>
+  <div class="au-c fx-up" style="--d:0.91s;--dy:18px;left:848px;top:672px">Comodidade, qualidade, filhos</div>
+  <div class="au-c fx-up" style="--d:0.97s;--dy:18px;left:1336px;top:672px">Relaxado, aberto, social</div>
+  <p class="au-l fx-fade" style="--d:0.95s;top:731px">O que converte</p>
+  <div class="au-c fx-up" style="--d:0.95s;--dy:18px;left:360px;top:731px">Serviços de viagem, experiências</div>
+  <div class="au-c fx-up" style="--d:1.01s;--dy:18px;left:848px;top:731px">Marcas de qualidade, conveniência</div>
+  <div class="au-c fx-up" style="--d:1.07s;--dy:18px;left:1336px;top:731px">Bebidas, cosméticos, entretenimento</div>
+  <p class="au-l fx-fade" style="--d:1.05s;top:789px">Ticket médio</p>
+  <div class="au-c fx-up" style="--d:1.05s;--dy:18px;left:360px;top:789px">Alto</div>
+  <div class="au-c fx-up" style="--d:1.11s;--dy:18px;left:848px;top:789px">Médio a alto</div>
+  <div class="au-c fx-up" style="--d:1.17s;--dy:18px;left:1336px;top:789px">Médio, alta frequência</div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 5. SEGMENTAÇÃO ============ -->
+<section class="slide" data-name="segmentação" aria-label="Segmentação">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>Segmentação</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Sua marca no momento relevante para o consumidor</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">O sistema da 99 identifica em tempo real as corridas com origem e destino nos principais pontos do verão.<br><br>Assim, o seu anúncio aparece para o viajante que acabou de pousar, para a família saindo do mercado a caminho do resort e para o frequentador de litoral que está decidindo o próximo destino da noite.</p>
+  </div>
+  <div class="sg fx-up" style="--d:0.50s;--dy:30px;top:100px;height:216px"><img src="../brand/icons/user.svg" alt=""><div class="t"><b>Segmentação por Perfil</b><ul><li>Viajantes</li><li>Famílias</li><li>Frequentadores do litoral</li><li>Grupos de amigos</li></ul></div></div>
+  <div class="sg fx-up" style="--d:0.65s;--dy:30px;top:343px;height:216px"><img src="../brand/icons/target.svg" alt=""><div class="t"><b>Segmentação por POI</b><ul><li>Aeroportos e rodoviárias</li><li>Praias</li><li>Hotéis e resorts</li><li>Bares e restaurantes</li></ul></div></div>
+  <div class="sg fx-up" style="--d:0.80s;--dy:30px;top:587px;height:183px"><img src="../brand/icons/clock-10.svg" alt=""><div class="t"><b>Segmentação por Horário</b><ul><li>Domingos às 18h</li><li>Corridas noturnas</li><li>Horários de pico em aeroportos</li></ul></div></div>
+  <div class="sg fx-up" style="--d:0.95s;--dy:30px;top:798px;height:183px"><img src="../brand/icons/megaphone.svg" alt=""><div class="t"><b>Cobertura</b><ul><li>Cidades litorâneas</li><li>Capitais turísticas</li><li>Principais rotas de aeroportos</li></ul></div></div>
+  <!-- fundo: o enquadramento do Figma (x 1351 a 2139) + cópias espelhadas à direita, acima e abaixo, para cobrir janelas que não são 16:9 -->
+  <div class="a sg-bg fx-fade" style="--d:.3s">
+    <div class="bx"><img src="assets/seg-fundo.webp" alt=""></div>
+    <div class="bx" style="left:-1px;right:1px;transform-origin:100% 0;transform:scaleX(-1)"><img src="assets/seg-fundo.webp" alt=""></div>
+    <div class="bx" style="transform-origin:0 0;transform:scaleY(-1)"><img src="assets/seg-fundo.webp" alt=""></div>
+    <div class="bx" style="transform-origin:0 100%;transform:scaleY(-1)"><img src="assets/seg-fundo.webp" alt=""></div>
+    <div class="bx" style="transform-origin:100% 0;transform:scale(-1,-1)"><img src="assets/seg-fundo.webp" alt=""></div>
+    <div class="bx" style="transform-origin:100% 100%;transform:scale(-1,-1)"><img src="assets/seg-fundo.webp" alt=""></div>
+  </div>
+  <div class="a sg-casal" style="left:976px;top:56px;width:1265.8px;height:1024px"><img class="fx-rise" style="--d:1.1s;left:-270.2px;width:1536px;height:1024px" src="assets/seg-casal.webp" alt="Amigos sorrindo e brindando com cerveja em um bar ao ar livre"></div>
+</section>
+
+<!-- ============ 6. SETORES DE ALTO VALOR ============ -->
+<section class="slide" data-name="setores" aria-label="Setores de alto valor">
+  <div class="vtb" style="left:100px;top:100px;width:889px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>setores de alto valor</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">A jornada começa no app<br>e termina na loja física.</p></div>
+  </div>
+  <div class="st fx-pop" style="--d:0.45s;left:100px"><p class="k">SETOR DE<br>TURISMO</p><p class="v cnt" data-d="600">73%</p><p class="d">dos viajantes definem destino e hospedagem com 3 meses a 1 ano de antecedência</p><div class="ln"></div><p class="d">+40% parcelam para viabilizar a viagem</p></div>
+  <div class="st fx-pop" style="--d:0.60s;left:540px"><p class="k">SETOR DE<br>COSMÉTICOS</p><p class="v cnt" data-d="750">+22%</p><p class="d">crescimento em vendas em 2025, liderando a expansão em shoppings no período</p><div class="ln"></div><p class="d">Categoria com maior aceleração no varejo de verão</p></div>
+  <div class="st fx-pop" style="--d:0.75s;left:980px"><p class="k">BEBIDAS E<br>ENTRETENIMENTO</p><p class="v">Réveillon</p><p class="d">pico de consumo concentrado na noite da virada e nos fins de semana no litoral</p><div class="ln"></div><p class="d">Janela de alta demanda em corridas noturnas</p></div>
+  <div class="st fx-pop" style="--d:0.90s;left:1421px"><p class="k">SETOR<br>FINANCEIRO</p><p class="v">Jan 27</p><p class="d">vencimento do IPVA movimenta campanhas de refinanciamento e parcelamento</p><div class="ln"></div><p class="d">Janela exclusiva: maior gasto do ano + parcela do veículo</p></div>
+  <p class="a fx-fade" style="--d:1.1s;left:1110px;top:744px;width:667px;text-align:right;white-space:nowrap;font:italic 400 18px/1.2 'Inter',sans-serif;color:var(--ink)">Fontes: CNDL/SPC Brasil; Abrasce/ICVA Cielo; Skyscanner/Mercado &amp; Eventos</p>
+  <p class="a pp fx-up" style="--d:1.15s;--dy:22px;left:174px;top:790px;width:462px">Turismo lidera em antecipação: 73% dos viajantes planejam com meses de antecedência, e mais de 40% parcelam para tornar a viagem possível.</p>
+  <p class="a pp fx-up" style="--d:1.30s;--dy:22px;left:732px;top:790px;width:462px">O setor de cosméticos cresceu 22% em 2025 e lidera em shoppings; bebidas e entretenimento têm seu pico no Réveillon e nos fins de semana no litoral.</p>
+  <p class="a pp fx-up" style="--d:1.45s;--dy:22px;left:1290px;top:790px;width:462px">Janeiro abre uma janela exclusiva para o financeiro: o IPVA impulsiona campanhas de parcelamento no momento de maior gasto do ano.</p>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 7. FORMATOS ============ -->
+<section class="slide" data-name="formatos" aria-label="Formatos">
+  <div class="vtb " style="left:100px;top:100px;width:397px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>FORMATOS</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Como seu anúncio será exibido</p></div>
+    <p class="sub fx-up" style="--d:.4s;--dy:28px">Formatos de alta atenção, no momento certo</p>
+    <p class="p fx-up" style="--d:0.55s;--dy:26px">No Verão 99, a sua marca aparece em quatro formatos ao longo da jornada do passageiro.<br><br>Da notificação no celular à corrida, cada formato ocupa um momento diferente e fala com a persona quando a atenção é maior.</p>
+  </div>
+  <img class="a fx-up" style="--d:0.60s;--dy:40px;left:595px;top:205px;width:222px;height:457px" src="assets/fmt-push.webp" alt="Celular com notificação Push da 99 na tela de bloqueio">
+  <img class="a fx-drawv" style="--d:1.00s;left:701.5px;top:660px;width:7px;height:82px" src="assets/fmt-linha.svg" alt="">
+  <div class="fc fx-up" style="--d:1.10s;--dy:20px;left:566px"><img src="../brand/icons/smartphone.svg" alt=""><div class="t"><b>Push</b><p>Notificação na tela do celular, mesmo com o app fechado.</p></div></div>
+  <img class="a fx-up" style="--d:0.80s;--dy:40px;left:902px;top:205px;width:222px;height:457px" src="assets/fmt-home.webp" alt="Celular com o anúncio Xpannel Home na tela inicial do app">
+  <img class="a fx-drawv" style="--d:1.20s;left:1008.5px;top:660px;width:7px;height:82px" src="assets/fmt-linha.svg" alt="">
+  <div class="fc fx-up" style="--d:1.30s;--dy:20px;left:873px"><img src="../brand/icons/smartphone.svg" alt=""><div class="t"><b>Xpannel Home</b><p>Anúncio na tela inicial do app, antes da corrida.</p></div></div>
+  <img class="a fx-up" style="--d:1.00s;--dy:40px;left:1209px;top:205px;width:222px;height:457px" src="assets/fmt-popup.webp" alt="Celular com anúncio em Pop Up sobre a tela inicial do app">
+  <img class="a fx-drawv" style="--d:1.40s;left:1314.5px;top:660px;width:7px;height:82px" src="assets/fmt-linha.svg" alt="">
+  <div class="fc fx-up" style="--d:1.50s;--dy:20px;left:1179px"><img src="../brand/icons/smartphone.svg" alt=""><div class="t"><b>Pop Up</b><p>Janela em destaque que aparece ao abrir o app.</p></div></div>
+  <img class="a fx-up" style="--d:1.20s;--dy:40px;left:1515px;top:205px;width:222px;height:457px" src="assets/fmt-intrip.webp" alt="Celular com vídeo Xpannel Trip durante a corrida">
+  <img class="a fx-drawv" style="--d:1.60s;left:1621.5px;top:660px;width:7px;height:82px" src="assets/fmt-linha.svg" alt="">
+  <div class="fc fx-up" style="--d:1.70s;--dy:20px;left:1486px"><img src="../brand/icons/smartphone.svg" alt=""><div class="t"><b>Xpannel Trip (vídeo)</b><p>Vídeo exibido no app durante a corrida.</p></div></div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1764px;top:1010px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 8. PRESENÇA OFFLINE ============ -->
+<section class="slide" data-name="offline" aria-label="Presença offline">
+  <img class="a fx-car" style="--d:.3s;left:402px;top:99px;width:1403px;height:818px" src="assets/off-carro.webp" alt="Carro elétrico envelopado com a arte Carnaval 99 2027">
+  <div class="vtb " style="left:100px;top:100px;width:434px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>PRESENÇA OFFLINE</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Sua marca vista por toda a cidade</p></div>
+    <p class="sub fx-up" style="--d:.4s;--dy:28px">Visibilidade contínua, impossível de ignorar</p>
+    <p class="p fx-up" style="--d:0.55s;--dy:26px">O envelopamento transforma cada carro em uma mídia que circula o dia inteiro por diferentes regiões da cidade.<br><br>Vista várias vezes pelo mesmo público, sua marca fica na memória, impacta quem está na rua e dentro do carro, e não pode ser pulada nem bloqueada.</p>
+  </div>
+  <img class="a fx-drawv" style="--d:1.5s;left:1381px;top:607px;width:11px;height:133px" src="assets/off-linha1.svg" alt="">
+  <img class="a fx-drawv" style="--d:1.7s;left:1648px;top:512px;width:11px;height:228px" src="assets/off-linha2.svg" alt="">
+  <div class="popup fx-up" style="--d:1.6s;--dy:24px;left:1276px;top:735px"><div class="hd"><img src="../brand/icons/car.svg" alt=""><span>Envelopamento</span></div><p>Carro adesivado com a marca circulando em pontos estratégicos.</p></div>
+  <div class="popup fx-up" style="--d:1.8s;--dy:24px;left:1543px;top:735px"><div class="hd"><img src="../brand/icons/view.svg" alt=""><span>Display interno</span></div><p>Telas no encosto do banco, em contato direto com o passageiro.</p></div>
+  <img class="a fx-pop" style="--d:1.2s;left:1556px;top:372px;width:194px;height:194px" src="assets/off-circ1.webp" alt="Tela no encosto do banco com a marca, vista de dentro do carro">
+  <img class="a fx-pop" style="--d:1s;left:1405px;top:176px;width:233px;height:233px" src="assets/off-circ2.webp" alt="Detalhe da tela no encosto do banco">
+  <img class="a fx-fade" style="--d:.9s;left:1388px;top:314px;width:176px;height:381px" src="assets/off-tela.webp" alt="">
+  <img class="logo fx-fade" style="--d:1.2s;left:1764px;top:1010px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 9. MAR ABERTO ============ -->
+<section class="slide" data-name="mar aberto" aria-label="Mar Aberto">
+  <div class="vtb " style="left:100px;top:100px;width:460px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>mar aberto</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">O jeito mais simples de testar a 99 Ads</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">Para quem quer conhecer a ferramenta, o Mar Aberto coloca a marca no inventário nacional da 99, com ampla cobertura e flexibilidade para distribuir a veiculação ao longo do período contratado.<br><br>Com o pacote de três meses, a marca ganha frequência e um CPM menor.</p>
+  </div>
+  <div class="tb" style="left:749px;top:228px;grid-template-columns:323px 366px 16px 366px;grid-template-rows:minmax(62px,auto) minmax(138px,auto) minmax(47px,auto) minmax(104px,auto) minmax(47px,auto) minmax(47px,auto) minmax(47px,auto) minmax(65px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">pacote Mar Aberto</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">Cota MENSAL</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">cota TRIMESTRAL</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">O QUE É</div>
+    <div class="tc al ds fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Inventário nacional de audiência ampla por 30 dias, com flexibilidade para distribuir a veiculação ao longo do mês. Foco em maximizar o alcance. Ambos os sexos, 18+.</div>
+    <div class="tc bl ds fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Inventário nacional de audiência ampla por 90 dias, ideal para campanhas contínuas. Inclui Push e entrega alcance e frequência com o menor CPM do pacote. Ambos os sexos, 18+.</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u fx-col" style="--d:0.62s;grid-row:3;grid-column:2">30 DIAS</div>
+    <div class="tc bd u fx-col" style="--d:0.74s;grid-row:3;grid-column:4">90 dias</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">Formatos</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)<br>Push</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">impressões estimadas</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:5;grid-column:2">6 Milhões</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:5;grid-column:4">17 Milhões</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">cpm promocional</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">R$ 13,59</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">R$ 11,66</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">CTR Médio</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">2,62%</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">2,55%</div>
+    <div class="tl bd last fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">investimento</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.62s;grid-row:8;grid-column:2" data-d="1120">R$ 82,4 Mil</div>
+    <div class="tc bl inv cnt fx-col" style="--d:0.74s;grid-row:8;grid-column:4" data-d="1240">R$ 201,4 Mil</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 10. CONTEXTUAL ============ -->
+<section class="slide" data-name="contextual" aria-label="Contextual">
+  <div class="vtb " style="left:100px;top:100px;width:460px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>CONTEXTUAL</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Sua marca na hora certa, para a pessoa certa</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">O Pacote Contextual é construído a partir do seu briefing.<br><br>Você define quem quer alcançar, a 99 aplica as segmentações, e volume, CTR e investimento se ajustam ao público escolhido.</p>
+  </div>
+  <div class="tb" style="left:749px;top:268px;grid-template-columns:323px 366px 16px 366px;grid-template-rows:minmax(62px,auto) minmax(116px,auto) minmax(47px,auto) minmax(104px,auto) minmax(47px,auto) minmax(47px,auto) minmax(47px,auto) minmax(65px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">pacote CONTEXTUAL</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">Cota BASIC</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">cota ADVANCED</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">O QUE É</div>
+    <div class="tc al ds fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Até 3 segmentações básicas: gênero, idade e região. Ideal para direcionar a campanha sem perder escala.</div>
+    <div class="tc bl ds fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Segmentações avançadas por interesses, geolocalização, hábitos, bases externas e modelo de propensão, para falar com quem tem mais chance de converter.</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u fx-col" style="--d:0.62s;grid-row:3;grid-column:2">30 DIAS</div>
+    <div class="tc bd u fx-col" style="--d:0.74s;grid-row:3;grid-column:4">30 dias</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">Formatos</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)<br>Push</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">impressões estimadas</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:5;grid-column:2">1,7 Milhões</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:5;grid-column:4">A depender da base aplicada</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">cpm promocional</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">R$ 28,00</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">R$ 50,00</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">CTR MÉDIO</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">2,42%</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">2,10%</div>
+    <div class="tl bd last fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">investimento MENSAL</div>
+    <div class="tc al inv fx-col" style="--d:0.62s;grid-row:8;grid-column:2">A depender da base aplicada</div>
+    <div class="tc bl inv fx-col" style="--d:0.74s;grid-row:8;grid-column:4">A depender da base aplicada</div>
+  </div>
+  <p class="a nota fx-fade" style="--d:1.3s;left:753px;top:803px;width:762px">* Os valores são uma estimativa, podendo variar de acordo com a base de usuários aplicada na campanha</p>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 11. TURBO TRADE ============ -->
+<section class="slide" data-name="turbo trade" aria-label="Turbo Trade">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>TURBO TRADE</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">O impulso que faltava para acelerar suas vendas</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">O pacote Turbo Trade impulsiona campanhas com foco em performance e resultados.<br><br>A 99 Ads combina inteligência de audiência e otimização de entrega para potencializar conversões e maximizar o ROAS das campanhas.</p>
+  </div>
+  <div class="tb" style="left:538px;top:120px;grid-template-columns:201px 258px 16px 258px 16px 258px 16px 258px;grid-template-rows:minmax(81px,auto) minmax(160px,auto) minmax(47px,auto) minmax(112px,auto) minmax(66px,auto) minmax(66px,auto) minmax(66px,auto) minmax(47px,auto) minmax(47px,auto) minmax(88px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">pacote TRADE</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">Cota 7 DIAS <br>MAR ABERTO</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">cota 7 DIAS <br>CONTEXTUAL</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">Cota 20 DIAS<br>MAR ABERTO</div>
+    <div class="tc bd hd fx-col" style="--d:0.98s;grid-row:1;grid-column:8">cota 20 DIAS<br>CONTEXTUAL</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">O QUE É</div>
+    <div class="tc al ds fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Performance em uma semana, com audiência nacional ampla e landing page para levar o usuário direto à compra.</div>
+    <div class="tc bl ds fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Performance em uma semana, com audiência segmentada para o seu público e landing page para levar o usuário direto à compra.</div>
+    <div class="tc al ds fx-col" style="--d:0.86s;grid-row:2;grid-column:6">20 dias de performance com audiência nacional ampla: mais cliques e o menor CPC do pacote, com landing page inclusa.</div>
+    <div class="tc bl ds fx-col" style="--d:0.98s;grid-row:2;grid-column:8">20 dias de performance com audiência segmentada: mais tempo para otimizar a entrega e CPC menor que o da semana, com landing page inclusa.</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u fx-col" style="--d:0.62s;grid-row:3;grid-column:2">7 DIAS</div>
+    <div class="tc bd u fx-col" style="--d:0.74s;grid-row:3;grid-column:4">7 dias</div>
+    <div class="tc ad u fx-col" style="--d:0.86s;grid-row:3;grid-column:6">20 DIAS</div>
+    <div class="tc bd u fx-col" style="--d:0.98s;grid-row:3;grid-column:8">20 dias</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">Formatos</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)<br>Landing Page</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)<br>Landing Page</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:4;grid-column:6">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)<br>Landing Page</div>
+    <div class="tc bl fx-col" style="--d:0.98s;grid-row:4;grid-column:8">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)<br>Landing Page</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">impressões estimadas</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:5;grid-column:2">2,5 Milhões</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:5;grid-column:4">802 Mil</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:5;grid-column:6">5,3 Milhões</div>
+    <div class="tc bd fx-col" style="--d:0.98s;grid-row:5;grid-column:8">1,6 Milhões</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">CLIQUES ESTIMADOS</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">97 Mil</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">27 Mil</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">214 Mil</div>
+    <div class="tc bl fx-col" style="--d:0.98s;grid-row:6;grid-column:8">59 Mil</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">cpm promocional</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">R$ 19,89</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">R$ 43,63</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:7;grid-column:6">R$ 18,35</div>
+    <div class="tc bd fx-col" style="--d:0.98s;grid-row:7;grid-column:8">R$ 40,45</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">CTR MÉDIO</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:8;grid-column:2">3,88%</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:8;grid-column:4">3,39%</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:8;grid-column:6">4,0%</div>
+    <div class="tc bl sm fx-col" style="--d:0.98s;grid-row:8;grid-column:8">3,75%</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:9;grid-column:1">CPC</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:9;grid-column:2">R$ 0,51</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:9;grid-column:4">R$ 1,29</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:9;grid-column:6">R$ 0,46</div>
+    <div class="tc bd fx-col" style="--d:0.98s;grid-row:9;grid-column:8">R$ 1,08</div>
+    <div class="tl bd last fx-fade" style="--d:0.50s;grid-row:10;grid-column:1">investimento MENSAL</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.62s;grid-row:10;grid-column:2" data-d="1120">R$ 50 Mil</div>
+    <div class="tc bl inv cnt fx-col" style="--d:0.74s;grid-row:10;grid-column:4" data-d="1240">R$ 35 Mil</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.86s;grid-row:10;grid-column:6" data-d="1359">R$ 98,1 Mil</div>
+    <div class="tc bl inv cnt fx-col" style="--d:0.98s;grid-row:10;grid-column:8" data-d="1480">R$ 63,8 Mil</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 12. 99 IMPACTO (15 A 20 DIAS) ============ -->
+<section class="slide" data-name="99 impacto 15 a 20 dias" aria-label="99 Impacto (15 a 20 dias)">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>99 Impacto</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Cliques garantidos, sem surpresa no custo</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">No 99 Impacto, você escolhe a persona e paga pelo resultado: os cliques são garantidos, com CPC fixo e incentivado.<br><br>Em 15 a 20 dias, sua marca fala com quem já está a caminho do restaurante, do shopping ou da praia, e também com motoristas e entregadores.</p>
+  </div>
+  <div class="tb" style="left:589px;top:148px;grid-template-columns:201px 333px 16px 333px 16px 333px;grid-template-rows:minmax(62px,auto) minmax(160px,auto) minmax(47px,auto) minmax(154px,auto) minmax(91px,auto) minmax(66px,auto) minmax(66px,auto) minmax(47px,auto) minmax(88px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">Impacto</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">PAX BASIC</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">PAX ADVANCED</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">DRV</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">O QUE É</div>
+    <div class="tc al ds fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Campanha para passageiros segmentada por personas de hábitos e estilo de vida. Cliques garantidos com CPC fixo e incentivado.</div>
+    <div class="tc bl ds fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Campanha para passageiros segmentada por personas de perfil mais específico, como alta renda e viajantes frequentes. Cliques garantidos com CPC fixo e incentivado.</div>
+    <div class="tc al ds fx-col" style="--d:0.86s;grid-row:2;grid-column:6">Campanha para motoristas e entregadores parceiros da 99, um público com alta taxa de engajamento. Cliques garantidos com CPC fixo e incentivado.</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u sb fx-col" style="--d:0.62s;grid-row:3;grid-column:2">15 a 20 dias</div>
+    <div class="tc bd u sb fx-col" style="--d:0.74s;grid-row:3;grid-column:4">15 a 20 dias</div>
+    <div class="tc ad u sb fx-col" style="--d:0.86s;grid-row:3;grid-column:6">15 a 20 dias</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">personas</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Foodies<br>Shoppers<br>Nightlifers<br>Classe C<br>Fitness<br>Fãs de Esporte</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Trabalhadores fora do estado<br>Premium Travelers<br>Alta Renda<br>Beauty &amp; Wellness<br>Donos de Pet<br>Estudantes</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:4;grid-column:6">Motoristas<br>Entregadores 2R (Motos)</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">Formatos</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:5;grid-column:2">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:5;grid-column:4">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:5;grid-column:6">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">cliques garantidos</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">100 Mil</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">75 Mil</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">100 Mil</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">cpm promocional</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">R$ 25,00</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">R$ 30,00</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:7;grid-column:6">R$ 50,00</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">CPC</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:8;grid-column:2">R$ 0,63</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:8;grid-column:4">R$ 1,00</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:8;grid-column:6">R$ 0,83</div>
+    <div class="tl g bd last fx-fade" style="--d:0.50s;grid-row:9;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.62s;grid-row:9;grid-column:2" data-d="1120">R$ 62.500,00</div>
+    <div class="tc bd inv cnt fx-col" style="--d:0.74s;grid-row:9;grid-column:4" data-d="1240">R$ 75.000,00</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.86s;grid-row:9;grid-column:6" data-d="1359">R$ 83.333,00</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 13. 99 IMPACTO (25 A 30 DIAS) ============ -->
+<section class="slide" data-name="99 impacto 25 a 30 dias" aria-label="99 Impacto (25 a 30 dias)">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>99 Impacto</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Mais dias no ar, o dobro de cliques</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">A versão estendida do 99 Impacto acompanha a persona durante todo o mês e garante até 200 mil cliques.<br><br>Com mais tempo de campanha, o custo cai: o CPC do Basic vai de R$ 0,63 para R$ 0,58, e o do Advanced de R$ 1,00 para R$ 0,78.</p>
+  </div>
+  <div class="tb" style="left:589px;top:149px;grid-template-columns:201px 333px 16px 333px 16px 333px;grid-template-rows:minmax(62px,auto) minmax(138px,auto) minmax(47px,auto) minmax(175px,auto) minmax(91px,auto) minmax(66px,auto) minmax(66px,auto) minmax(47px,auto) minmax(88px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">Impacto</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">PAX BASIC</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">PAX ADVANCED</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">DRV</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">O QUE É</div>
+    <div class="tc al ds fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Personas de hábitos e estilo de vida, agora incluindo trabalhadores fora do estado. Mais tempo de campanha, o dobro de cliques garantidos e CPC menor.</div>
+    <div class="tc bl ds fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Personas de perfil mais específico, como alta renda e viajantes frequentes. Mais tempo de campanha, o dobro de cliques garantidos e CPC menor.</div>
+    <div class="tc al ds fx-col" style="--d:0.86s;grid-row:2;grid-column:6">Motoristas e entregadores parceiros da 99 ao longo de todo o mês. O dobro de cliques garantidos, com CPC menor.</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u sb fx-col" style="--d:0.62s;grid-row:3;grid-column:2">25 a 30 dias</div>
+    <div class="tc bd u sb fx-col" style="--d:0.74s;grid-row:3;grid-column:4">25 a 30 dias</div>
+    <div class="tc ad u sb fx-col" style="--d:0.86s;grid-row:3;grid-column:6">25 a 30 dias</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">personas</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Foodies<br>Shoppers<br>Nightlifers<br>Classe C<br>Fitness<br>Fãs de Esporte<br>Trabalhadores fora do estado</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Premium Travelers<br>Alta Renda<br>Beauty &amp; Wellness<br>Donos de Pet<br>Estudantes</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:4;grid-column:6">Motoristas<br>Entregadores 2R (Motos)</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">Formatos</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:5;grid-column:2">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:5;grid-column:4">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:5;grid-column:6">Pop Up<br>Xpannel Home (display)<br>Xpannel Trip (vídeo)</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">cliques garantidos</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">200 Mil</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">150 Mil</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">200 Mil</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">cpm promocional</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">R$ 23,00</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">R$ 27,00</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:7;grid-column:6">R$ 45,00</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">CPC</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:8;grid-column:2">R$ 0,58</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:8;grid-column:4">R$ 0,78</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:8;grid-column:6">R$ 0,75</div>
+    <div class="tl g bd last fx-fade" style="--d:0.50s;grid-row:9;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.62s;grid-row:9;grid-column:2" data-d="1120">R$ 115.000,00</div>
+    <div class="tc bd inv cnt fx-col" style="--d:0.74s;grid-row:9;grid-column:4" data-d="1240">R$ 117.391,29</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.86s;grid-row:9;grid-column:6" data-d="1359">R$ 149.999,99</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 14. BLAST SEMANAL NACIONAL ============ -->
+<section class="slide" data-name="blast semanal" aria-label="Blast Semanal Nacional">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>blast semanal nacional</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Uma semana para o Brasil inteiro ver sua marca</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">O Blast concentra a campanha em 7 dias de vídeo no país todo. É ideal para lançamentos, promoções relâmpago e os picos do verão.<br><br>Somando a espera e a corrida, são mais de 26 milhões de impressões em uma única semana.</p>
+  </div>
+  <div class="tb" style="left:589px;top:288px;grid-template-columns:201px 333px 16px 333px 16px 333px;grid-template-rows:minmax(62px,auto) minmax(94px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(66px,auto) minmax(88px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">Produto</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">Waiting for trip</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">in trip</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">waiting for + in trip</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">O QUE É</div>
+    <div class="tc al ds fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Vídeo exibido enquanto o passageiro espera o motorista, um momento de alta atenção à tela.</div>
+    <div class="tc bl ds fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Vídeo exibido durante a corrida, acompanhando o passageiro ao longo do trajeto.</div>
+    <div class="tc al ds fx-col" style="--d:0.86s;grid-row:2;grid-column:6">Os dois momentos juntos, da espera até o destino, para ter o máximo de alcance e frequência na semana.</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u sb fx-col" style="--d:0.62s;grid-row:3;grid-column:2">7 dias</div>
+    <div class="tc bd u sb fx-col" style="--d:0.74s;grid-row:3;grid-column:4">7 dias</div>
+    <div class="tc ad u sb fx-col" style="--d:0.86s;grid-row:3;grid-column:6">7 dias</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">formato</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Vídeo</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Vídeo</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:4;grid-column:6">Vídeo</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">impressões</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:5;grid-column:2">13.785.114</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:5;grid-column:4">12.301.156</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:5;grid-column:6">26.086.270</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">CTR médio</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">3,60%</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">3,20%</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">3,40%</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">cpm promocional</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">R$ 19,36</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">R$ 17,60</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:7;grid-column:6">R$ 18,47</div>
+    <div class="tl bd last fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">investimento</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.62s;grid-row:8;grid-column:2" data-d="1120">R$ 266.879,81</div>
+    <div class="tc bl inv cnt fx-col" style="--d:0.74s;grid-row:8;grid-column:4" data-d="1240">R$ 216.500,35</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.86s;grid-row:8;grid-column:6" data-d="1359">R$ 481.844,71</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 15. DIÁRIAS NACIONAIS ============ -->
+<section class="slide" data-name="diárias nacionais" aria-label="Diárias Nacionais">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>Diárias nacionais</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">24 horas de destaque no app da 99</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">As Diárias Nacionais colocam a marca em destaque por 24 horas, em todo o Brasil.<br><br>Você escolhe o momento da jornada (Home, espera ou corrida) e o formato, entre display, vídeo e native, para ativar datas e ações pontuais.</p>
+  </div>
+  <div class="tb" style="left:654px;top:100px;grid-template-columns:201px 229px 16px 229px 16px 229px 16px 229px;grid-template-rows:minmax(81px,auto) minmax(49px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(88px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">produto</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">Home: Pop Up + Xpannel Home</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">Waiting for Trip</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">Waiting for Trip</div>
+    <div class="tc bd hd fx-col" style="--d:0.98s;grid-row:1;grid-column:8">In Trip</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">formato</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:2;grid-column:2">Display</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:2;grid-column:4">Vídeo</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:2;grid-column:6">Native</div>
+    <div class="tc bl sm fx-col" style="--d:0.98s;grid-row:2;grid-column:8">Vídeo</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u sb fx-col" style="--d:0.62s;grid-row:3;grid-column:2">1 diária</div>
+    <div class="tc bd u sb fx-col" style="--d:0.74s;grid-row:3;grid-column:4">1 diária</div>
+    <div class="tc ad u sb fx-col" style="--d:0.86s;grid-row:3;grid-column:6">1 diária</div>
+    <div class="tc bd u sb fx-col" style="--d:0.98s;grid-row:3;grid-column:8">1 diária</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">impressões</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:4;grid-column:2">4.831.103</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:4;grid-column:4">1.794.563</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:4;grid-column:6">1.794.563</div>
+    <div class="tc bl sm fx-col" style="--d:0.98s;grid-row:4;grid-column:8">1.600.454</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">cpm promo</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:5;grid-column:2">R$ 25,99</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:5;grid-column:4">R$ 22,00</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:5;grid-column:6">R$ 18,00</div>
+    <div class="tc bd sm fx-col" style="--d:0.98s;grid-row:5;grid-column:8">R$ 20,00</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">ctr médio</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">2,03%</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">3,60%</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">0,60%</div>
+    <div class="tc bl fx-col" style="--d:0.98s;grid-row:6;grid-column:8">3,20%</div>
+    <div class="tl g bd last fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.62s;grid-row:7;grid-column:2" data-d="1120">R$ 125.560,37</div>
+    <div class="tc bd inv cnt fx-col" style="--d:0.74s;grid-row:7;grid-column:4" data-d="1240">R$ 39.480,39</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.86s;grid-row:7;grid-column:6" data-d="1359">R$ 32.302,14</div>
+    <div class="tc bd inv cnt fx-col" style="--d:0.98s;grid-row:7;grid-column:8" data-d="1480">R$ 32.009,08</div>
+  </div>
+  <div class="tb" style="left:654px;top:569px;grid-template-columns:201px 229px 16px 229px 16px 229px;grid-template-rows:minmax(81px,auto) minmax(49px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(88px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.90s;grid-row:1;grid-column:1">produto</div>
+    <div class="tc ad hd fx-col" style="--d:1.02s;grid-row:1;grid-column:2">in trip</div>
+    <div class="tc bd hd fx-col" style="--d:1.14s;grid-row:1;grid-column:4">waiting for + <br>in trip</div>
+    <div class="tc ad hd fx-col" style="--d:1.26s;grid-row:1;grid-column:6">waiting for + <br>in trip</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:2;grid-column:1">formato</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:2;grid-column:2">Native</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:2;grid-column:4">Vídeo</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:2;grid-column:6">Native</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:3;grid-column:1">Período</div>
+    <div class="tc ad u sb fx-col" style="--d:1.02s;grid-row:3;grid-column:2">1 diária</div>
+    <div class="tc bd u sb fx-col" style="--d:1.14s;grid-row:3;grid-column:4">1 diária</div>
+    <div class="tc ad u sb fx-col" style="--d:1.26s;grid-row:3;grid-column:6">1 diária</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:4;grid-column:1">impressões</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:4;grid-column:2">1.600.454</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:4;grid-column:4">3.395.017</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:4;grid-column:6">3.395.017</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:5;grid-column:1">cpm promo</div>
+    <div class="tc ad sm fx-col" style="--d:1.02s;grid-row:5;grid-column:2">R$ 15,00</div>
+    <div class="tc bd sm fx-col" style="--d:1.14s;grid-row:5;grid-column:4">R$ 20,99</div>
+    <div class="tc ad sm fx-col" style="--d:1.26s;grid-row:5;grid-column:6">R$ 17,49</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:6;grid-column:1">ctr médio</div>
+    <div class="tc al fx-col" style="--d:1.02s;grid-row:6;grid-column:2">0,40%</div>
+    <div class="tc bl fx-col" style="--d:1.14s;grid-row:6;grid-column:4">3,40%</div>
+    <div class="tc al fx-col" style="--d:1.26s;grid-row:6;grid-column:6">0,50%</div>
+    <div class="tl g bd last fx-fade" style="--d:0.90s;grid-row:7;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:1.02s;grid-row:7;grid-column:2" data-d="1520">R$ 24.006,81</div>
+    <div class="tc bd inv cnt fx-col" style="--d:1.14s;grid-row:7;grid-column:4" data-d="1640">R$ 71.261,40</div>
+    <div class="tc ad inv cnt fx-col" style="--d:1.26s;grid-row:7;grid-column:6" data-d="1760">R$ 59.378,85</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 16. DIÁRIAS REGIONAIS ============ -->
+<section class="slide" data-name="diárias regionais" aria-label="Diárias Regionais">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>diárias <br>regionais PAX</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Sua marca onde o verão acontece</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">Para campanhas com praça definida, as Diárias Regionais concentram o investimento em estados e regiões específicos, como São Paulo, Minas Gerais e Sul.<br><br>Com 20% da entrega diária da região, a marca garante presença local a partir de R$ 6,1 mil.</p>
+  </div>
+  <div class="tb" style="left:617px;top:100px;grid-template-columns:229px 314px 16px 314px 16px 314px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">produto</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">waiting for + in trip</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">waiting for + in trip</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">waiting for + in trip</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">REGIÃO</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:2;grid-column:2">ESTADO DE SÃO PAULO</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:2;grid-column:4">ESTADO DE SÃO PAULO</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:2;grid-column:6">ESTADO DE MINAS GERAIS</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">formato</div>
+    <div class="tc ad u fx-col" style="--d:0.62s;grid-row:3;grid-column:2">Vídeo</div>
+    <div class="tc bd u fx-col" style="--d:0.74s;grid-row:3;grid-column:4">Native</div>
+    <div class="tc ad u fx-col" style="--d:0.86s;grid-row:3;grid-column:6">vídeo</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">alocação DIÁRIA</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:4;grid-column:2">20%</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:4;grid-column:4">20%</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:4;grid-column:6">20%</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">IMPRESSÕES</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:5;grid-column:2">910.940</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:5;grid-column:4">910.940</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:5;grid-column:6">322.662</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">CPM PROMO</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">R$ 22,99</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">R$ 18,99</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">R$ 22,99</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">ctr médio</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">3,40%</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">0,50%</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:7;grid-column:6">3,40%</div>
+    <div class="tl bd last fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">investimento</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.62s;grid-row:8;grid-column:2;padding-top:10px" data-d="1120">R$ 20.942,51</div>
+    <div class="tc bl inv cnt fx-col" style="--d:0.74s;grid-row:8;grid-column:4;padding-top:10px" data-d="1240">R$ 17.298,75</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.86s;grid-row:8;grid-column:6;padding-top:10px" data-d="1359">R$ 7.418,01</div>
+  </div>
+  <div class="tb" style="left:617px;top:561px;grid-template-columns:229px 314px 16px 314px 16px 314px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.90s;grid-row:1;grid-column:1">produto</div>
+    <div class="tc ad hd fx-col" style="--d:1.02s;grid-row:1;grid-column:2">waiting for + in trip</div>
+    <div class="tc bd hd fx-col" style="--d:1.14s;grid-row:1;grid-column:4">waiting for + in trip</div>
+    <div class="tc ad hd fx-col" style="--d:1.26s;grid-row:1;grid-column:6">waiting for + in trip</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:2;grid-column:1">REGIÃO</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:2;grid-column:2">ESTADO DE MINAS GERAIS</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:2;grid-column:4">REGIÃO SUL</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:2;grid-column:6">REGIÃO SUL</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:3;grid-column:1">formato</div>
+    <div class="tc ad u fx-col" style="--d:1.02s;grid-row:3;grid-column:2">native</div>
+    <div class="tc bd u fx-col" style="--d:1.14s;grid-row:3;grid-column:4">vídeo</div>
+    <div class="tc ad u fx-col" style="--d:1.26s;grid-row:3;grid-column:6">native</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:4;grid-column:1">alocação DIÁRIA</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:4;grid-column:2">20%</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:4;grid-column:4">20%</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:4;grid-column:6">20%</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:5;grid-column:1">IMPRESSÕES</div>
+    <div class="tc ad sm fx-col" style="--d:1.02s;grid-row:5;grid-column:2">322.662</div>
+    <div class="tc bd sm fx-col" style="--d:1.14s;grid-row:5;grid-column:4">357.635</div>
+    <div class="tc ad sm fx-col" style="--d:1.26s;grid-row:5;grid-column:6">357.635</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:6;grid-column:1">CPM PROMO</div>
+    <div class="tc al fx-col" style="--d:1.02s;grid-row:6;grid-column:2">R$ 18,99</div>
+    <div class="tc bl fx-col" style="--d:1.14s;grid-row:6;grid-column:4">R$ 22,99</div>
+    <div class="tc al fx-col" style="--d:1.26s;grid-row:6;grid-column:6">R$ 18,99</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:7;grid-column:1">ctr médio</div>
+    <div class="tc ad fx-col" style="--d:1.02s;grid-row:7;grid-column:2">0,50%</div>
+    <div class="tc bd fx-col" style="--d:1.14s;grid-row:7;grid-column:4">3,40%</div>
+    <div class="tc ad fx-col" style="--d:1.26s;grid-row:7;grid-column:6">0,50%</div>
+    <div class="tl bd last fx-fade" style="--d:0.90s;grid-row:8;grid-column:1">investimento</div>
+    <div class="tc al inv cnt fx-col" style="--d:1.02s;grid-row:8;grid-column:2;padding-top:10px" data-d="1520">R$ 6.127,36</div>
+    <div class="tc bl inv cnt fx-col" style="--d:1.14s;grid-row:8;grid-column:4;padding-top:10px" data-d="1640">R$ 8.222,03</div>
+    <div class="tc al inv cnt fx-col" style="--d:1.26s;grid-row:8;grid-column:6;padding-top:10px" data-d="1760">R$ 6.791,49</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 17. FAIXA HORÁRIA ============ -->
+<section class="slide" data-name="faixa horária" aria-label="Faixa Horária">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>faixa horária pax nacional vídeo</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">No horário em que seu público está na rua</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">Manhã, tarde ou noite: a Faixa Horária concentra o vídeo no período em que a sua mensagem faz mais sentido, em dias úteis ou no fim de semana.<br><br>Funciona bem para café e academia de manhã, almoço e compras à tarde, e bares e festas à noite.</p>
+  </div>
+  <div class="tb" style="left:617px;top:100px;grid-template-columns:274px 299px 16px 299px 16px 299px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">waiting for + in trip</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">dia útil</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">dia útil</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">dia útil</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">alocação diária</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:2;grid-column:2">20%</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:2;grid-column:4">20%</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:2;grid-column:6">20%</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">formato</div>
+    <div class="tc ad u fx-col" style="--d:0.62s;grid-row:3;grid-column:2">Vídeo</div>
+    <div class="tc bd u fx-col" style="--d:0.74s;grid-row:3;grid-column:4">Vídeo</div>
+    <div class="tc ad u fx-col" style="--d:0.86s;grid-row:3;grid-column:6">vídeo</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">faixa horária</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:4;grid-column:2">Manhã - 6hs às 12hs</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:4;grid-column:4">Tarde - 12hs às 18hs</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:4;grid-column:6">Noite - 18hs às 6hs</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">impressões</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:5;grid-column:2">1.248.414</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:5;grid-column:4">1.434.745</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:5;grid-column:6">1.043.451</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:6;grid-column:1">cpm promo</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:6;grid-column:2">R$ 20,99</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:6;grid-column:4">R$ 20,99</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:6;grid-column:6">R$ 20,99</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:7;grid-column:1">ctr médio</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:7;grid-column:2">3,40%</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:7;grid-column:4">3,40%</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:7;grid-column:6">3,40%</div>
+    <div class="tl bd last fx-fade" style="--d:0.50s;grid-row:8;grid-column:1">investimento</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.62s;grid-row:8;grid-column:2;padding-top:10px" data-d="1120">R$ 26.204,22</div>
+    <div class="tc bl inv cnt fx-col" style="--d:0.74s;grid-row:8;grid-column:4;padding-top:10px" data-d="1240">R$ 30.115,29</div>
+    <div class="tc al inv cnt fx-col" style="--d:0.86s;grid-row:8;grid-column:6;padding-top:10px" data-d="1359">R$ 21.902,03</div>
+  </div>
+  <div class="tb" style="left:617px;top:564px;grid-template-columns:274px 299px 16px 299px 16px 299px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(47px,auto) minmax(49px,auto) minmax(49px,auto) minmax(47px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.90s;grid-row:1;grid-column:1">waiting for + in trip</div>
+    <div class="tc ad hd fx-col" style="--d:1.02s;grid-row:1;grid-column:2">FIM DE SEMANA</div>
+    <div class="tc bd hd fx-col" style="--d:1.14s;grid-row:1;grid-column:4">FIM DE SEMANA</div>
+    <div class="tc ad hd fx-col" style="--d:1.26s;grid-row:1;grid-column:6">FIM DE SEMANA</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:2;grid-column:1">alocação diária</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:2;grid-column:2">20%</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:2;grid-column:4">20%</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:2;grid-column:6">20%</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:3;grid-column:1">formato</div>
+    <div class="tc ad u fx-col" style="--d:1.02s;grid-row:3;grid-column:2">Vídeo</div>
+    <div class="tc bd u fx-col" style="--d:1.14s;grid-row:3;grid-column:4">Vídeo</div>
+    <div class="tc ad u fx-col" style="--d:1.26s;grid-row:3;grid-column:6">vídeo</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:4;grid-column:1">faixa horária</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:4;grid-column:2">Manhã - 6hs às 12hs</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:4;grid-column:4">Tarde - 12hs às 18hs</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:4;grid-column:6">Noite - 18hs às 6hs</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:5;grid-column:1">impressões</div>
+    <div class="tc ad sm fx-col" style="--d:1.02s;grid-row:5;grid-column:2">1.000.848</div>
+    <div class="tc bd sm fx-col" style="--d:1.14s;grid-row:5;grid-column:4">1.283.230</div>
+    <div class="tc ad sm fx-col" style="--d:1.26s;grid-row:5;grid-column:6">1.290.379</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:6;grid-column:1">cpm promo</div>
+    <div class="tc al fx-col" style="--d:1.02s;grid-row:6;grid-column:2">R$ 20,99</div>
+    <div class="tc bl fx-col" style="--d:1.14s;grid-row:6;grid-column:4">R$ 20,99</div>
+    <div class="tc al fx-col" style="--d:1.26s;grid-row:6;grid-column:6">R$ 20,99</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:7;grid-column:1">ctr médio</div>
+    <div class="tc ad fx-col" style="--d:1.02s;grid-row:7;grid-column:2">3,40%</div>
+    <div class="tc bd fx-col" style="--d:1.14s;grid-row:7;grid-column:4">3,40%</div>
+    <div class="tc ad fx-col" style="--d:1.26s;grid-row:7;grid-column:6">3,40%</div>
+    <div class="tl bd last fx-fade" style="--d:0.90s;grid-row:8;grid-column:1">investimento</div>
+    <div class="tc al inv cnt fx-col" style="--d:1.02s;grid-row:8;grid-column:2;padding-top:10px" data-d="1520">R$ 21.007,79</div>
+    <div class="tc bl inv cnt fx-col" style="--d:1.14s;grid-row:8;grid-column:4;padding-top:10px" data-d="1640">R$ 26.934,99</div>
+    <div class="tc al inv cnt fx-col" style="--d:1.26s;grid-row:8;grid-column:6;padding-top:10px" data-d="1760">R$ 27.085,05</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 18. ENVELOPAMENTO ============ -->
+<section class="slide" data-name="envelopamento" aria-label="Envelopamento">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>envelopamento</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Sua marca rodando pelas ruas do Rio</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">No Envelopamento, carros de motoristas da 99 circulam com a sua marca pelo Rio de Janeiro por 7 ou 14 dias, com instalação profissional incluída.<br><br>Você escolhe entre adesivo nas portas, carros premium ou display interno, com pacotes a partir de R$ 6,9 mil.</p>
+  </div>
+  <div class="tb" style="left:617px;top:160px;grid-template-columns:227px 315px 16px 315px 16px 315px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(92px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">estado</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">rio de janeiro</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">rio de janeiro</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">rio de janeiro</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">duração</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:2;grid-column:2">14 Dias</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:2;grid-column:4">14 Dias</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:2;grid-column:6">14 Dias</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">pacote</div>
+    <div class="tc ad sm fx-col" style="--d:0.62s;grid-row:3;grid-column:2">Adesivo nas portas + <br>Instalação profissional + Monitoramento</div>
+    <div class="tc bd sm fx-col" style="--d:0.74s;grid-row:3;grid-column:4">Adesivo nas portas + <br>Instalação profissional + Monitoramento</div>
+    <div class="tc ad sm fx-col" style="--d:0.86s;grid-row:3;grid-column:6">Carros premium, <br>Adesivo nas portas + <br>Instalação profissional + Monitoramento</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">alocação diária</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:4;grid-column:2">10 Motoristas</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:4;grid-column:4">20 Motoristas</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:4;grid-column:6">10 Motoristas</div>
+    <div class="tl g bd last fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.62s;grid-row:5;grid-column:2;padding-top:10px" data-d="1120">R$ 23.755,30</div>
+    <div class="tc bd inv cnt fx-col" style="--d:0.74s;grid-row:5;grid-column:4;padding-top:10px" data-d="1240">R$ 46.560,19</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.86s;grid-row:5;grid-column:6;padding-top:10px" data-d="1359">R$ 27.675,20</div>
+  </div>
+  <div class="tb" style="left:617px;top:549px;grid-template-columns:227px 232px 16px 232px 16px 232px 16px 232px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(92px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.90s;grid-row:1;grid-column:1">estado</div>
+    <div class="tc ad hd fx-col" style="--d:1.02s;grid-row:1;grid-column:2">rio de janeiro</div>
+    <div class="tc bd hd fx-col" style="--d:1.14s;grid-row:1;grid-column:4">rio de janeiro</div>
+    <div class="tc ad hd fx-col" style="--d:1.26s;grid-row:1;grid-column:6">rio de janeiro</div>
+    <div class="tc bd hd fx-col" style="--d:1.38s;grid-row:1;grid-column:8">rio de janeiro</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:2;grid-column:1">duração</div>
+    <div class="tc al fx-col" style="--d:1.02s;grid-row:2;grid-column:2">14 Dias</div>
+    <div class="tc bl fx-col" style="--d:1.14s;grid-row:2;grid-column:4">14 Dias</div>
+    <div class="tc al fx-col" style="--d:1.26s;grid-row:2;grid-column:6">14 Dias</div>
+    <div class="tc bl fx-col" style="--d:1.38s;grid-row:2;grid-column:8">7 Dias</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:3;grid-column:1">pacote</div>
+    <div class="tc ad sm fx-col" style="--d:1.02s;grid-row:3;grid-column:2">Carros premium, Adesivo nas portas + Instalação profissional + Monitoramento</div>
+    <div class="tc bd sm fx-col" style="--d:1.14s;grid-row:3;grid-column:4">Display interno simples + Instalação profissional</div>
+    <div class="tc ad sm fx-col" style="--d:1.26s;grid-row:3;grid-column:6">Display interno simples + Instalação profissional</div>
+    <div class="tc bd sm fx-col" style="--d:1.38s;grid-row:3;grid-column:8">Adesivo nas portas + Diária de Motorista + Instalação profissional + Monitoramento</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:4;grid-column:1">alocação diária</div>
+    <div class="tc al fx-col" style="--d:1.02s;grid-row:4;grid-column:2">20 Motoristas</div>
+    <div class="tc bl fx-col" style="--d:1.14s;grid-row:4;grid-column:4">10 Motoristas</div>
+    <div class="tc al fx-col" style="--d:1.26s;grid-row:4;grid-column:6">20 Motoristas</div>
+    <div class="tc bl fx-col" style="--d:1.38s;grid-row:4;grid-column:8">10 Motoristas</div>
+    <div class="tl g bd last fx-fade" style="--d:0.90s;grid-row:5;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:1.02s;grid-row:5;grid-column:2;padding-top:10px" data-d="1520">R$ 53.000,00</div>
+    <div class="tc bd inv cnt fx-col" style="--d:1.14s;grid-row:5;grid-column:4;padding-top:10px" data-d="1640">R$ 6.977,60</div>
+    <div class="tc ad inv cnt fx-col" style="--d:1.26s;grid-row:5;grid-column:6;padding-top:10px" data-d="1760">R$ 13.955,00</div>
+    <div class="tc bd inv cnt fx-col" style="--d:1.38s;grid-row:5;grid-column:8;padding-top:10px" data-d="1880">R$ 100.000,00</div>
+  </div>
+  <p class="a nota fx-fade" style="--d:1.6s;left:844px;top:896px;width:418px">Variações do pacote acima ou outras regiões sob consulta</p>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+<!-- ============ 19. CRM ============ -->
+<section class="slide" data-name="crm" aria-label="CRM">
+  <div class="vtb " style="left:100px;top:100px;width:406px">
+    <div class="top"><p class="eyebrow"><span class="mk" style="--d:.15s"><span>crm</span></span></p>
+      <p class="h fx-up" style="--d:.25s;--dy:34px">Direto no celular de quem usa a 99</p></div>
+    <p class="p fx-up" style="--d:0.45s;--dy:26px">Com Push e WhatsApp, a marca fala diretamente com passageiros, motoristas e restaurantes da base da 99.<br><br>Você paga por disparo, com CPD incentivado a partir de R$ 0,20.</p>
+  </div>
+  <div class="tb" style="left:617px;top:250px;grid-template-columns:227px 315px 16px 315px 16px 315px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(47px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.50s;grid-row:1;grid-column:1">PRODUTO</div>
+    <div class="tc ad hd fx-col" style="--d:0.62s;grid-row:1;grid-column:2">PUSH</div>
+    <div class="tc bd hd fx-col" style="--d:0.74s;grid-row:1;grid-column:4">PUSH</div>
+    <div class="tc ad hd fx-col" style="--d:0.86s;grid-row:1;grid-column:6">PUSH</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:2;grid-column:1">PERFIL</div>
+    <div class="tc al sm fx-col" style="--d:0.62s;grid-row:2;grid-column:2">PASSAGEIROS</div>
+    <div class="tc bl sm fx-col" style="--d:0.74s;grid-row:2;grid-column:4">MOTORISTAS</div>
+    <div class="tc al sm fx-col" style="--d:0.86s;grid-row:2;grid-column:6">RESTAURANTES</div>
+    <div class="tl g fx-fade" style="--d:0.50s;grid-row:3;grid-column:1">IMPRESSÕES</div>
+    <div class="tc ad fx-col" style="--d:0.62s;grid-row:3;grid-column:2">100 Mil</div>
+    <div class="tc bd fx-col" style="--d:0.74s;grid-row:3;grid-column:4">100 Mil</div>
+    <div class="tc ad fx-col" style="--d:0.86s;grid-row:3;grid-column:6">100 Mil</div>
+    <div class="tl fx-fade" style="--d:0.50s;grid-row:4;grid-column:1">CPD INCENTIVADO</div>
+    <div class="tc al fx-col" style="--d:0.62s;grid-row:4;grid-column:2">R$ 0,20</div>
+    <div class="tc bl fx-col" style="--d:0.74s;grid-row:4;grid-column:4">R$ 0,39</div>
+    <div class="tc al fx-col" style="--d:0.86s;grid-row:4;grid-column:6">R$ 0,50</div>
+    <div class="tl g bd last fx-fade" style="--d:0.50s;grid-row:5;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.62s;grid-row:5;grid-column:2;padding-top:10px" data-d="1120">R$ 20.000,00</div>
+    <div class="tc bd inv cnt fx-col" style="--d:0.74s;grid-row:5;grid-column:4;padding-top:10px" data-d="1240">R$ 39.000,00</div>
+    <div class="tc ad inv cnt fx-col" style="--d:0.86s;grid-row:5;grid-column:6;padding-top:10px" data-d="1359">R$ 50.000,00</div>
+  </div>
+  <div class="tb" style="left:617px;top:555px;grid-template-columns:227px 315px 16px 315px 16px 315px;grid-template-rows:minmax(62px,auto) minmax(49px,auto) minmax(47px,auto) minmax(47px,auto) minmax(64px,auto)">
+    <div class="tl g bd first fx-fade" style="--d:0.90s;grid-row:1;grid-column:1">PRODUTO</div>
+    <div class="tc ad hd fx-col" style="--d:1.02s;grid-row:1;grid-column:2">WHATSAPP</div>
+    <div class="tc bd hd fx-col" style="--d:1.14s;grid-row:1;grid-column:4">WHATSAPP</div>
+    <div class="tc ad hd fx-col" style="--d:1.26s;grid-row:1;grid-column:6">WHATSAPP</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:2;grid-column:1">PERFIL</div>
+    <div class="tc al sm fx-col" style="--d:1.02s;grid-row:2;grid-column:2">PASSAGEIROS</div>
+    <div class="tc bl sm fx-col" style="--d:1.14s;grid-row:2;grid-column:4">MOTORISTAS</div>
+    <div class="tc al sm fx-col" style="--d:1.26s;grid-row:2;grid-column:6">RESTAURANTES</div>
+    <div class="tl g fx-fade" style="--d:0.90s;grid-row:3;grid-column:1">IMPRESSÕES</div>
+    <div class="tc ad fx-col" style="--d:1.02s;grid-row:3;grid-column:2">100 Mil</div>
+    <div class="tc bd fx-col" style="--d:1.14s;grid-row:3;grid-column:4">100 Mil</div>
+    <div class="tc ad fx-col" style="--d:1.26s;grid-row:3;grid-column:6">100 Mil</div>
+    <div class="tl fx-fade" style="--d:0.90s;grid-row:4;grid-column:1">CPD INCENTIVADO</div>
+    <div class="tc al fx-col" style="--d:1.02s;grid-row:4;grid-column:2">R$ 0,70</div>
+    <div class="tc bl fx-col" style="--d:1.14s;grid-row:4;grid-column:4">R$ 0,80</div>
+    <div class="tc al fx-col" style="--d:1.26s;grid-row:4;grid-column:6">R$ 0,90</div>
+    <div class="tl g bd last fx-fade" style="--d:0.90s;grid-row:5;grid-column:1">investimento</div>
+    <div class="tc ad inv cnt fx-col" style="--d:1.02s;grid-row:5;grid-column:2;padding-top:10px" data-d="1520">R$ 70.000,00</div>
+    <div class="tc bd inv cnt fx-col" style="--d:1.14s;grid-row:5;grid-column:4;padding-top:10px" data-d="1640">R$ 80.000,00</div>
+    <div class="tc ad inv cnt fx-col" style="--d:1.26s;grid-row:5;grid-column:6;padding-top:10px" data-d="1760">R$ 90.000,00</div>
+  </div>
+  <img class="logo fx-fade" style="--d:1.2s;left:1747px;top:1004px" src="../brand/logos/logo-99ads.svg" alt="99Ads">
+</section>
+
+</div>
+
+<nav id="nav" aria-label="Navegação dos slides">
+  <button id="prev" aria-label="Slide anterior">‹</button>
+  <div class="dots" id="dots"></div>
+  <span class="n" id="count"></span>
+  <button id="next" aria-label="Próximo slide">›</button>
+</nav>
+
+<script src="../core/deck.js"></script>
+</body>
+</html>

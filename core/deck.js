@@ -8,6 +8,9 @@
   function fit(){
     var s=Math.min(innerWidth/1920,innerHeight/1080);
     stage.style.transform='translate('+((innerWidth-1920*s)/2)+'px,'+((innerHeight-1080*s)/2)+'px) scale('+s+')';
+    /* sobra da janela além do palco, em px do palco, de cada lado (0 em 16:9): para imagens que encostam na borda da página */
+    stage.style.setProperty('--ex',((innerWidth/s-1920)/2).toFixed(2)+'px');
+    stage.style.setProperty('--ey',((innerHeight/s-1080)/2).toFixed(2)+'px');
   }
   /* contagem de números: lê o texto original (ex.: "3,85%", "64.237", "36 Mi"), anima de 0 até o valor
      e termina SEMPRE com o texto original, então o repouso é idêntico ao Figma */
@@ -143,22 +146,58 @@
     runCounters(slides[i]);
     stopSway();startSway(slides[i]);
     stopDrips();startDrips(slides[i]);
-    [].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===i)});
     count.textContent=(i+1)+' / '+slides.length;
     if(push!==false){try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
   }
-  slides.forEach(function(el,k){
-    var b=document.createElement('button');
-    b.setAttribute('aria-label','Ir para '+el.getAttribute('aria-label'));
-    b.onclick=function(){go(k)};dots.appendChild(b);
-  });
+  /* sem bolinhas de navegação: só anterior, próximo, contador e tela cheia (o #dots dos HTML fica vazio e oculto) */
+  if(dots)dots.hidden=true;
   document.getElementById('prev').onclick=function(){go(i-1)};
   document.getElementById('next').onclick=function(){go(i+1)};
+  /* tela cheia do próprio deck (Fullscreen API): não depende da tela cheia da janela do navegador */
+  function toggleFull(){
+    var d=document,el=d.documentElement;
+    if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}
+    else{var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}
+  }
+  var fsb=document.createElement('button');
+  fsb.id='full';fsb.setAttribute('aria-label','Tela cheia (F)');fsb.title='Tela cheia (F)';fsb.textContent='⛶';
+  fsb.onclick=function(){toggleFull();fsb.blur()};
+  document.getElementById('nav').appendChild(fsb);
+  /* PDF da apresentação completa: baixa o arquivo indicado no <link rel="alternate" type="application/pdf"> do deck;
+     sem ele, abre a impressão do navegador (o base.css tem o modo de impressão: 1 slide por página de 1920x1080) */
+  var pdf=document.querySelector('link[rel="alternate"][type="application/pdf"]');
+  var pdb=document.createElement('button');
+  pdb.id='pdf';pdb.setAttribute('aria-label','Baixar a apresentação em PDF');pdb.title='Baixar PDF';
+  pdb.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>';
+  pdb.onclick=function(){
+    pdb.blur();
+    if(pdf){var a=document.createElement('a');a.href=pdf.getAttribute('href');a.download=pdf.getAttribute('href').split('/').pop();document.body.appendChild(a);a.click();a.remove()}
+    else print();
+  };
+  document.getElementById('nav').appendChild(pdb);
+  /* na impressão, os contadores mostram o valor final (o texto original do Figma) */
+  addEventListener('beforeprint',function(){runId++;[].forEach.call(stage.querySelectorAll('.cnt'),function(el){if(el.dataset.orig!==undefined)el.textContent=el.dataset.orig})});
+  /* na impressão, tudo o que fica totalmente fora do palco (extensões de fundo para janelas que não são 16:9) é escondido:
+     senão o Chrome acha a página mais larga que 1920px e encolhe todas as folhas do PDF */
+  function markOff(){
+    var R=stage.getBoundingClientRect(),k=R.width/1920;
+    [].forEach.call(stage.querySelectorAll('.slide *'),function(el){
+      var r=el.getBoundingClientRect();if(!r.width&&!r.height)return;
+      var L=(r.left-R.left)/k,T=(r.top-R.top)/k,Rt=(r.right-R.left)/k,B=(r.bottom-R.top)/k;
+      if(L>=1919||Rt<=1||T>=1079||B<=1)el.classList.add('pr-off');
+    });
+  }
+  function unmarkOff(){[].forEach.call(stage.querySelectorAll('.pr-off'),function(el){el.classList.remove('pr-off')})}
+  addEventListener('beforeprint',markOff);addEventListener('afterprint',unmarkOff);
+  if(/[?&]print\b/.test(location.search))markOff();
   addEventListener('keydown',function(e){
+    /* atalhos do navegador (ex.: ⌃⌘F, tela cheia do Chrome no Mac) não podem acionar o deck:
+       sem isto o "F" do deck desfaz a tela cheia que o próprio navegador acabou de abrir */
+    if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
     if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1)}
     else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
     else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
-    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+    else if(e.key==='f'||e.key==='F')toggleFull();
   });
   var tx=null;
   addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});

@@ -1,4 +1,4 @@
-/* core/base.css — base dos decks. Fonte oficial de tokens, blocos, animações e navegação. */
+/* core/base.css — extraído do v2 (cases Mondelez). Fonte oficial de tokens, blocos, animações e navegação. */
 @font-face{font-family:'DiDi Sans Pro';font-weight:400;src:url(../brand/fonts/DiDiSans-Pro-Regular.otf) format('opentype');font-display:block}
 @font-face{font-family:'DiDi Sans Pro';font-weight:500;src:url(../brand/fonts/DiDiSans-Pro-Medium.otf) format('opentype');font-display:block}
 @font-face{font-family:'DiDi Sans Pro';font-weight:700;src:url(../brand/fonts/DiDiSans-Pro-Bold.otf) format('opentype');font-display:block}
@@ -183,9 +183,7 @@ body.show #nav,#nav:hover,#nav:focus-within{opacity:1}
 #nav button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:16px}
 #nav button:hover{background:var(--primary);color:#000}
 #nav button:focus-visible{outline:2px solid var(--primary)}
-#nav .dots{display:flex;gap:7px}
-#nav .dots button{width:9px;height:9px;background:rgba(255,255,255,.4);border-radius:99px}
-#nav .dots button[aria-current="true"]{background:var(--primary);width:22px}
+#nav .dots{display:none} /* sem bolinhas: a navegação é só anterior / próximo */
 #nav .n{min-width:34px;text-align:center;letter-spacing:.04em}
 @media (prefers-reduced-motion:reduce){
   .slide,.slide.on{transition:none}
@@ -193,4 +191,16 @@ body.show #nav,#nav:hover,#nav:focus-within{opacity:1}
   .cv-girl,.cv-blob1,.cv-blob2,.cv-logo,.c1-car,.c1-ring{translate:none!important}
   .rs-col,.rs-col img,.rs-lbl{transition:none!important;translate:none!important;scale:none!important;filter:none!important}
   .drips{display:none}
+}
+
+/* ---------- impressão / PDF: 1 slide por página de 1920x1080, no repouso (sem animação, sem navegação) ---------- */
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{width:1920px;height:auto;margin:0;overflow:visible;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nav{display:none!important}
+  #stage{position:static;width:1920px!important;height:auto!important;transform:none!important;overflow:clip!important;--mx:0!important;--my:0!important;--ex:0px!important;--ey:0px!important}
+  .slide{position:relative;width:1920px;height:1080px;opacity:1!important;visibility:visible!important;transition:none!important;overflow:clip!important;contain:strict;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .slide *{animation:none!important;transition:none!important}
+  .pr-off{display:none!important} /* marcado pelo deck.js: fora do palco */
 }
