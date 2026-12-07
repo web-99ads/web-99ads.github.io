@@ -93,8 +93,9 @@
 .tb{position:absolute;display:grid}
 .tl{padding:14.18px 24px;background:#fff;border-left:1.18px solid #d4d4d4;text-align:right;text-transform:uppercase;font:500 18.9px/1 'Inter',sans-serif;color:#000}
 .tl.g{background:#f3f4f6}.tl.bd{font-weight:700}
-.tl.first{border-top:1.18px solid #d4d4d4;border-top-left-radius:14.18px;padding-top:28.36px}
-.tl.last{border-bottom:1.18px solid #d4d4d4;border-bottom-left-radius:14.18px}
+/* como no Figma: a coluna de rótulos é mais baixa que os cartões amarelos (começa no pé da 1ª linha e termina no topo da última) */
+.tl.first{border-top:1.18px solid #d4d4d4;border-top-left-radius:14.18px;align-self:end}
+.tl.last{border-bottom:1.18px solid #d4d4d4;border-bottom-left-radius:14.18px;align-self:start}
 .tc{padding:14.18px 24px;font:500 18.9px/1 'Inter',sans-serif;color:#000}
 .tc.ad{background:#f5d500}.tc.al{background:#ffdd00}.tc.bd{background:#f3be00}.tc.bl{background:#ffc800}
 .tc.hd{padding-top:28.36px;padding-bottom:14px;font-weight:700;text-transform:uppercase;border-radius:14.18px 14.18px 0 0}
